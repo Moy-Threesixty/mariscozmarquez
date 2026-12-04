@@ -1,0 +1,326 @@
+/* =========================================================
+   MARISCOZ MÁRQUEZ — SITE SCRIPT
+   Language switch (EN/ES), header, mobile nav, reveal,
+   home featured dishes and the full menu, from menu-data.js
+   ========================================================= */
+(function () {
+  "use strict";
+
+  /* ---------- UI text ---------- */
+  var T = {
+    en: {
+      navMenu: "Menu", navStory: "Our Story", navSpecials: "Specials", navVisit: "Visit",
+      call: "Call", order: "View menu", directions: "Directions",
+      heroTag: "Fresh Seafood & Tex-Mex · Cleveland, Texas",
+      heroLead: "Gulf oysters, aguachiles, towers and zarandeado — next to the Tex-Mex classics the family has always made.",
+      address: "Address", hours: "Hours", phone: "Phone",
+      hoursSoon: "[Hours to confirm]", phoneSoon: "[Phone to confirm]",
+      featEyebrow: "From our kitchen", featTitle: "House favorites",
+      featLead: "The plates people come back for — straight from our kitchen to your table.",
+      seeFull: "See the full menu",
+      seaTitle: "Seafood", seaText: "Oysters, ceviches, aguachiles, cocktails, towers and seafood boil.",
+      texTitle: "Tex-Mex", texText: "Fajitas, molcajete, enchiladas, taco plates and combination plates.",
+      explore: "Explore",
+      storyEyebrow: "Our story · Since 1986",
+      storyTitle: "Three generations at the table",
+      storyQuote: "“The z in Mariscoz is the z in Márquez.”",
+      storyP1: "In October 1986, a young couple opened a small taquería on the north side of Houston. They had little more than hard work, family and a dream. Over the years that taquería became a small chain, then full restaurants — and for four decades the family has served Mexico’s food the way it is served at home. It is the same cooking UNESCO recognized in 2010 as Intangible Cultural Heritage of Humanity: a tradition learned beside the stove and handed down from one generation to the next — from grandparents to children, and from them to grandchildren.",
+      storyP3: "Forty years after that first taquería, the third generation opens Mariscoz Márquez in Cleveland, Texas, and looks to the Pacific coast: Sinaloa-style aguachiles and ceviches, Nayarit’s zarandeado, fresh Gulf oysters — without leaving behind the Tex-Mex classics he grew up with. The z is no typo. It is the family name, and the promise that comes with it.",
+      statGen: "generations",
+      statYears: "years in Houston kitchens",
+      statName: "family name",
+      lunchWhen: "Monday – Friday · 11 AM – 3 PM", lunchTitle: "Lunch Specials", lunchFrom: "from",
+      happyWhen: "Monday – Friday · 12 – 6 PM", happyTitle: "Happy Hour",
+      seeLunch: "See lunch specials", seeBar: "See bar menu",
+      galEyebrow: "@mariscozmarquez", galTitle: "Fresh from the coast", follow: "Follow us on Instagram",
+      revTitle: "Ate with us? Tell Cleveland about it.", revText: "Your Google review helps more families find us.",
+      revBtn: "Leave a Google review",
+      visitEyebrow: "Visit us", visitTitle: "Come hungry", openMaps: "Open in Google Maps",
+      footTag: "Eat Oysters · Love Longer", footExplore: "Explore", footVisit: "Visit", footFollow: "Follow",
+      rights: "All rights reserved.",
+      menuEyebrow: "Our menu", menuTitle: "Menu", menuScript: "Eat Oysters · Love Longer",
+      menuLead: "Seafood from the coast and Tex-Mex from home. Prices subject to change.",
+      featured: "House favorite", market: "MKT",
+      soonTitle: "Brunch is coming", soonText: "We're preparing a weekend brunch menu. Follow us to be the first to know.",
+      soonTag: "Soon",
+      photo: "Photo"
+    },
+    es: {
+      navMenu: "Menú", navStory: "Historia", navSpecials: "Especiales", navVisit: "Visítanos",
+      call: "Llamar", order: "Ver menú", directions: "Cómo llegar",
+      heroTag: "Mariscos frescos y Tex-Mex · Cleveland, Texas",
+      heroLead: "Ostiones del Golfo, aguachiles, torres y zarandeado, junto a los clásicos Tex-Mex que la familia siempre ha cocinado.",
+      address: "Dirección", hours: "Horario", phone: "Teléfono",
+      hoursSoon: "[Horario por confirmar]", phoneSoon: "[Teléfono por confirmar]",
+      featEyebrow: "De nuestra cocina", featTitle: "Los favoritos de la casa",
+      featLead: "Los platillos por los que la gente regresa, directo de nuestra cocina a tu mesa.",
+      seeFull: "Ver el menú completo",
+      seaTitle: "Mariscos", seaText: "Ostiones, ceviches, aguachiles, cócteles, torres y seafood boil.",
+      texTitle: "Tex-Mex", texText: "Fajitas, molcajete, enchiladas, platos de tacos y combinaciones.",
+      explore: "Explorar",
+      storyEyebrow: "Nuestra historia · Desde 1986",
+      storyTitle: "Tres generaciones a la mesa",
+      storyQuote: "“La z de Mariscoz es la z de Márquez.”",
+      storyP1: "En octubre de 1986, un joven matrimonio abrió una pequeña taquería en el norte de Houston. No tenían más que trabajo, familia y un sueño. Con los años, esa taquería se volvió una pequeña cadena y luego restaurantes completos, y desde hace cuatro décadas la familia sirve la cocina de México como se sirve en casa. Es la misma cocina que la UNESCO reconoció en 2010 como Patrimonio Cultural Inmaterial de la Humanidad: una tradición que se aprende junto al fogón y pasa de una generación a la siguiente, de los abuelos a los hijos y de los hijos a los nietos.",
+      storyP3: "Cuarenta años después de aquella primera taquería, la tercera generación abre Mariscoz Márquez en Cleveland, Texas, y mira hacia la costa del Pacífico: aguachiles y ceviches estilo Sinaloa, el zarandeado de Nayarit, ostiones frescos del Golfo… sin dejar atrás los clásicos Tex-Mex con los que creció. La z no es un error: es el apellido de la familia, y la promesa que viene con él.",
+      statGen: "generaciones",
+      statYears: "años en cocinas de Houston",
+      statName: "apellido",
+      lunchWhen: "Lunes a viernes · 11 AM – 3 PM", lunchTitle: "Lunch Specials", lunchFrom: "desde",
+      happyWhen: "Lunes a viernes · 12 – 6 PM", happyTitle: "Happy Hour",
+      seeLunch: "Ver lunch specials", seeBar: "Ver menú de bar",
+      galEyebrow: "@mariscozmarquez", galTitle: "Recién llegado de la costa", follow: "Síguenos en Instagram",
+      revTitle: "¿Ya nos visitaste? Cuéntale a Cleveland.", revText: "Tu reseña en Google ayuda a que más familias nos encuentren.",
+      revBtn: "Déjanos tu reseña en Google",
+      visitEyebrow: "Visítanos", visitTitle: "Ven con hambre", openMaps: "Abrir en Google Maps",
+      footTag: "Eat Oysters · Love Longer", footExplore: "Explora", footVisit: "Visítanos", footFollow: "Síguenos",
+      rights: "Todos los derechos reservados.",
+      menuEyebrow: "Nuestro menú", menuTitle: "Menú", menuScript: "Eat Oysters · Love Longer",
+      menuLead: "Mariscos de la costa y Tex-Mex de casa. Precios sujetos a cambio.",
+      featured: "Favorito de la casa", market: "MKT",
+      soonTitle: "Muy pronto: Brunch", soonText: "Estamos preparando un menú de brunch de fin de semana. Síguenos para enterarte primero.",
+      soonTag: "Pronto",
+      photo: "Foto"
+    }
+  };
+
+  var lang = "en";
+  try { lang = localStorage.getItem("mm-lang") || ""; } catch (e) { lang = ""; }
+  if (lang !== "en" && lang !== "es") {
+    lang = ((navigator.language || "en").toLowerCase().indexOf("es") === 0) ? "es" : "en";
+  }
+
+  var CAMERA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function ph(label, photo, cls) {
+    if (photo) return '<div class="ph ' + (cls || "") + '"><img src="' + esc(photo) + '" alt="' + esc(label) + '" loading="lazy"></div>';
+    return '<div class="ph ' + (cls || "") + '"><span class="ph-label">' + CAMERA + T[lang].photo + " · " + esc(label) + "</span></div>";
+  }
+  function money(p) { if (!p) return ""; return p === "MKT" ? T[lang].market : p; }
+
+  /* ---------- Language ---------- */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    var d = T[lang];
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n"); if (d[k] != null) el.textContent = d[k];
+    });
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      el.textContent = el.getAttribute("data-" + lang);
+    });
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set") === lang ? "true" : "false");
+    });
+    renderFeatured();
+    renderMenu();
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-set");
+      try { localStorage.setItem("mm-lang", lang); } catch (e) {}
+      applyLang();
+    });
+  });
+
+  /* ---------- Header + mobile nav ---------- */
+  var header = document.querySelector(".site-header");
+  function onScroll() { if (header) header.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  var nav = document.querySelector(".nav");
+  document.querySelectorAll("[data-nav-toggle]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      document.querySelector(".menu-toggle").setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  if (nav) nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { nav.classList.remove("open"); }); });
+
+  /* ---------- Reveal ---------- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  function watchReveal(root) {
+    (root || document).querySelectorAll(".reveal:not(.in)").forEach(function (el) { io ? io.observe(el) : el.classList.add("in"); });
+  }
+
+  /* ---------- Data helpers ---------- */
+  var M = window.MM_MENU;
+  function findItem(name) {
+    if (!M) return null;
+    for (var t = 0; t < M.tabs.length; t++) for (var s = 0; s < M.tabs[t].sections.length; s++) {
+      var sec = M.tabs[t].sections[s];
+      for (var i = 0; i < (sec.items || []).length; i++) if (sec.items[i].name === name) return { item: sec.items[i], sec: sec, tab: M.tabs[t] };
+    }
+    return null;
+  }
+  function itemPrice(it, sec) {
+    if (it.price) return money(it.price);
+    if (it.prices) { var ps = it.prices.filter(Boolean); return ps.length ? money(ps[0]) : ""; }
+    return "";
+  }
+
+  /* ---------- Home: featured dishes ---------- */
+  var HOME_FEATURED = ["Torre de Mariscos", "Camarones Roca", "Molcajete", "Fresh Raw Oysters"];
+  function renderFeatured() {
+    var root = document.getElementById("featured-root"); if (!root || !M) return;
+    var cards = HOME_FEATURED.map(function (n) {
+      var f = findItem(n); if (!f) return "";
+      var title = n === "Verdes" ? "Aguachiles Verdes" : n;
+      var num = String(HOME_FEATURED.indexOf(n) + 1).padStart(2, "0");
+      var desc = f.item[lang] || "";
+      return '<a class="dish reveal" href="menu.html#' + f.sec.id + '"><span class="dish-num">' + num + '</span>' + ph(title, f.item.photo) +
+        '<div class="dish-meta"><h3>' + esc(title) + '</h3><span class="price">' + esc(itemPrice(f.item, f.sec)) + "</span></div>" +
+        (desc ? "<p>" + esc(desc) + "</p>" : "") + "</a>";
+    });
+    // two staggered columns: 1 & 3 on the left (wide), 2 & 4 on the right
+    var left = "", right = "";
+    cards.forEach(function (c, i) { c = c.replace('class="dish reveal"', 'class="dish d' + (i + 1) + ' reveal"'); if (i % 2 === 0) left += c; else right += c; });
+    root.innerHTML = '<div class="dcol dcol-a">' + left + '</div><div class="dcol dcol-b">' + right + "</div>";
+    watchReveal(root);
+  }
+
+  /* ---------- Menu page ---------- */
+  var activeTab = null;
+  function renderItem(it, sec) {
+    if (it.group) return '<div class="group-label">' + esc(it.group[lang]) + "</div>";
+    var right;
+    if (it.prices) {
+      right = it.prices.map(function (p) { return '<span class="p' + (p ? "" : " empty") + '">' + (p ? esc(money(p)) : "–") + "</span>"; }).join("");
+    } else {
+      right = '<span class="price">' + esc(money(it.price)) + "</span>";
+    }
+    var desc = it[lang];
+    return '<div class="item"><div class="item-top"><span class="item-name">' + esc(it.name) + '</span><span class="item-lead" aria-hidden="true"></span>' + right + "</div>" +
+      (desc ? '<p class="item-desc">' + esc(desc) + "</p>" : "") + "</div>";
+  }
+  function renderSection(sec) {
+    var feats = (sec.items || []).filter(function (i) { return i.featured && i.photo; });
+    var h = '<section class="menu-section' + (sec.highlight ? " highlight" : "") + (feats.length ? " has-feat" : "") + '" id="' + sec.id + '">';
+    var alt = sec.en !== sec.es ? '<span class="alt">' + esc(lang === "en" ? sec.es : sec.en) + "</span>" : "";
+    h += '<div class="menu-section-head"><h2 class="h-display">' + esc(sec[lang]) + alt + "</h2>";
+    var note = lang === "en" ? sec.noteEn : sec.noteEs;
+    if (note) h += '<p class="note">' + esc(note) + "</p>";
+    h += "</div>";
+    if (feats.length) {
+      h += '<div class="feat-row">' + feats.map(function (f) {
+        return '<figure class="feat">' + ph(f.name, f.photo) + '<figcaption><span class="badge">' + T[lang].featured + '</span><span class="feat-name">' + esc(f.name) + "</span></figcaption></figure>";
+      }).join("") + "</div>";
+    }
+    if (sec.cols) h += '<div class="cols-head">' + sec.cols[lang].map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>";
+    if (sec.items) h += sec.items.map(function (i) { return renderItem(i, sec); }).join("");
+    if (sec.list) h += '<ul class="beer-list">' + sec.list.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>";
+    return h + "</section>";
+  }
+  function renderMenu() {
+    var tabsEl = document.getElementById("menu-tabs"), body = document.getElementById("menu-root"), chips = document.getElementById("section-chips");
+    if (!tabsEl || !body || !M) return;
+    if (!activeTab) {
+      var hash = (location.hash || "").slice(1);
+      activeTab = M.tabs[0].id;
+      M.tabs.forEach(function (t) { if (t.id === hash) activeTab = t.id; t.sections.forEach(function (s) { if (s.id === hash) activeTab = t.id; }); });
+    }
+    tabsEl.innerHTML = M.tabs.map(function (t) {
+      return '<button type="button" role="tab" aria-selected="' + (t.id === activeTab) + '" aria-controls="panel-' + t.id + '" data-tab="' + t.id + '">' +
+        esc(t[lang]) + (t.soon ? '<span class="soon">' + T[lang].soonTag + "</span>" : "") + "</button>";
+    }).join("");
+    var tab = M.tabs.filter(function (t) { return t.id === activeTab; })[0];
+    chips.innerHTML = tab.sections.map(function (s) { return '<a href="#' + s.id + '">' + esc(s[lang]) + "</a>"; }).join("");
+    if (tab.soon) {
+      body.innerHTML = '<div class="soon-panel"><span class="eyebrow center">' + T[lang].soonTag + '</span><h2 class="h-display">' + T[lang].soonTitle + "</h2><p>" + T[lang].soonText +
+        '</p><a class="btn" href="https://www.instagram.com/mariscozmarquez" target="_blank" rel="noopener">Instagram</a></div>';
+    } else {
+      body.innerHTML = '<div class="menu-grid" id="panel-' + tab.id + '" role="tabpanel">' + tab.sections.map(renderSection).join("") + "</div>";
+    }
+    var notes = document.getElementById("menu-notes");
+    if (notes) notes.innerHTML = M.notes[lang].map(function (n) { return "<p style=\"margin:0\">" + esc(n) + "</p>"; }).join("");
+    tabsEl.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        activeTab = b.getAttribute("data-tab");
+        renderMenu();
+        var top = document.querySelector(".menu-tabs-bar").getBoundingClientRect().top + window.scrollY - 72;
+        if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
+        try { history.replaceState(null, "", "#" + activeTab); } catch (e) {}
+      });
+    });
+    watchReveal(body);
+  }
+
+  applyLang();
+  watchReveal();
+  /* ---------- Gallery lightbox: click a photo to see it whole ---------- */
+  (function () {
+    var gal = document.querySelector(".gallery"); if (!gal) return;
+    var imgs = Array.prototype.slice.call(gal.querySelectorAll(".ph img")); if (!imgs.length) return;
+    var L = {
+      en: { view: "View photo", close: "Close", prev: "Previous photo", next: "Next photo" },
+      es: { view: "Ver foto", close: "Cerrar", prev: "Foto anterior", next: "Foto siguiente" }
+    };
+    var EXPAND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+    var buttons = imgs.map(function (img, i) {
+      var ph = img.parentElement, b = document.createElement("button");
+      b.type = "button"; b.className = ph.className + " gal-btn";
+      while (ph.firstChild) b.appendChild(ph.firstChild);
+      var ic = document.createElement("span"); ic.className = "gal-zoom"; ic.innerHTML = EXPAND; b.appendChild(ic);
+      ph.parentNode.replaceChild(b, ph);
+      b.addEventListener("click", function () { open(i, b); });
+      return b;
+    });
+    var box = document.createElement("div");
+    box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.hidden = true;
+    box.innerHTML =
+      '<button type="button" class="lb-close" data-k="close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<button type="button" class="lb-nav lb-prev" data-k="prev"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"><span class="lb-name"></span><span class="lb-count"></span></figcaption></figure>' +
+      '<button type="button" class="lb-nav lb-next" data-k="next"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+    document.body.appendChild(box);
+    var bigImg = box.querySelector(".lb-img"), cur = 0, opener = null;
+    function labels() {
+      var d = L[lang];
+      box.querySelectorAll("[data-k]").forEach(function (b) { b.setAttribute("aria-label", d[b.getAttribute("data-k")]); });
+      buttons.forEach(function (b, i) { b.setAttribute("aria-label", d.view + ": " + imgs[i].alt); });
+    }
+    function show(i) {
+      cur = (i + imgs.length) % imgs.length;
+      bigImg.src = imgs[cur].getAttribute("src"); bigImg.alt = imgs[cur].alt;
+      box.querySelector(".lb-name").textContent = imgs[cur].alt;
+      box.querySelector(".lb-count").textContent = (cur + 1) + " / " + imgs.length;
+    }
+    function open(i, from) {
+      opener = from; labels(); show(i); box.hidden = false;
+      requestAnimationFrame(function () { box.classList.add("on"); });
+      document.documentElement.style.overflow = "hidden";
+      box.querySelector(".lb-close").focus();
+    }
+    function close() {
+      box.classList.remove("on"); document.documentElement.style.overflow = "";
+      setTimeout(function () { box.hidden = true; }, 250);
+      if (opener) opener.focus();
+    }
+    box.addEventListener("click", function (e) {
+      var k = e.target.closest("[data-k]");
+      if (k) { var a = k.getAttribute("data-k"); if (a === "close") close(); else show(cur + (a === "next" ? 1 : -1)); return; }
+      if (!e.target.closest(".lb-img")) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (box.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") show(cur + 1);
+      else if (e.key === "ArrowLeft") show(cur - 1);
+      else if (e.key === "Tab") {
+        var f = box.querySelectorAll("button"), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    });
+    labels();
+    document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", labels); });
+  })();
+
+  var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+})();
