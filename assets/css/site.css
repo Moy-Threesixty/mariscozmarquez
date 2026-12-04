@@ -37,6 +37,7 @@ a{color:inherit}
 .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
 .eyebrow.center::after{content:"";width:28px;height:1px;background:currentColor}
+.eyebrow.no-line::before,.eyebrow.no-line::after{display:none}
 .h-display{font-family:var(--display);font-weight:600;letter-spacing:1.5px;line-height:1.05;margin:0}
 .script{font-family:var(--script);font-style:italic;font-weight:500;color:var(--gold-hi)}
 .lead{color:var(--cream-2);font-size:17px;max-width:560px}
@@ -98,7 +99,7 @@ a{color:inherit}
 
 /* ---------- Marquee band ---------- */
 .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--navy);overflow:hidden}
-.band-track{display:flex;gap:48px;padding:18px 0;white-space:nowrap;animation:marquee 38s linear infinite;width:max-content}
+.band-track{display:flex;gap:48px;padding:18px 0;white-space:nowrap;animation:marquee 26s linear infinite;width:max-content;will-change:transform}
 .band-track span{font-family:var(--display);font-size:15px;letter-spacing:4px;color:var(--cream-2);display:inline-flex;align-items:center;gap:48px}
 .band-track span::after{content:"✦";color:var(--gold);font-size:11px}
 @keyframes marquee{to{transform:translateX(-50%)}}
@@ -310,6 +311,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
+  .band-track{animation:marquee 26s linear infinite!important}
 }
 
 /* =========================================================
