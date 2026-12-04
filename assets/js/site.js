@@ -169,7 +169,7 @@
       var num = String(HOME_FEATURED.indexOf(n) + 1).padStart(2, "0");
       var desc = f.item[lang] || "";
       return '<a class="dish reveal" href="menu.html#' + f.sec.id + '"><span class="dish-num">' + num + '</span>' + ph(title, f.item.photo) +
-        '<div class="dish-meta"><h3>' + esc(title) + '</h3><span class="price">' + esc(itemPrice(f.item, f.sec)) + "</span></div>" +
+        '<div class="dish-meta"><h3>' + esc(title) + "</h3></div>" +
         (desc ? "<p>" + esc(desc) + "</p>" : "") + "</a>";
     });
     // two staggered columns: 1 & 3 on the left (wide), 2 & 4 on the right
