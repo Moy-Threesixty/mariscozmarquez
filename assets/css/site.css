@@ -35,9 +35,7 @@ a{color:inherit}
 
 /* ---------- Type helpers ---------- */
 .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
-.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
-.eyebrow.center::after{content:"";width:28px;height:1px;background:currentColor}
-.eyebrow.no-line::before,.eyebrow.no-line::after{display:none}
+/* Sin rayas doradas decorativas en los subtítulos (decisión del cliente, 4 dic 2026) */
 .h-display{font-family:var(--display);font-weight:600;letter-spacing:1.5px;line-height:1.05;margin:0}
 .script{font-family:var(--script);font-style:italic;font-weight:500;color:var(--gold-hi)}
 .lead{color:var(--cream-2);font-size:17px;max-width:560px}
