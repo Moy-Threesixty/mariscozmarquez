@@ -284,6 +284,11 @@
     var note = lang === "en" ? sec.noteEn : sec.noteEs;
     if (note) h += '<p class="note">' + esc(note) + "</p>";
     h += "</div>";
+    var feats = (sec.items || []).map(function (it, idx) { return { it: it, idx: idx }; }).filter(function (o) { return o.it.featured && itemPhotos(o.it).length; });
+    if (feats.length) h += '<div class="feat-row">' + feats.map(function (o) {
+      return '<button type="button" class="feat feat-btn" data-photo-key="' + sec.id + "|" + o.idx + '" aria-label="' + esc(T[lang].seePhoto + ": " + o.it.name) + '">' +
+        ph(o.it.name, itemPhotos(o.it)[0]) + '<span class="feat-cap"><span class="feat-name">' + esc(o.it.name) + '</span><span class="badge">' + T[lang].featured + "</span></span></button>";
+    }).join("") + "</div>";
     if (sec.cols) h += '<div class="cols-head">' + sec.cols[lang].map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>";
     if (sec.items) h += sec.items.map(function (i) { return renderItem(i, sec); }).join("");
     if (sec.list) h += '<ul class="beer-list">' + sec.list.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>";
@@ -323,7 +328,7 @@
     watchReveal(body);
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".item-photo-btn"); if (!b || !M) return;
+    var b = e.target.closest && e.target.closest(".item-photo-btn, .feat-btn"); if (!b || !M) return;
     var tab = M.tabs.filter(function (t) { return t.id === activeTab; })[0], slides = [], start = 0;
     tab.sections.forEach(function (sec) {
       (sec.items || []).forEach(function (it, idx) {
