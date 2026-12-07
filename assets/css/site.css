@@ -478,3 +478,9 @@ button.feat:hover .ph img{transform:scale(1.04)}
 .item.is-open .item-photo-btn .cam{transform:translateY(2px) scale(1.15)}
 .item.is-open .item-photo-btn span:first-child{color:var(--gold-hi)}
 @media (min-width:861px){.item-drawer img{aspect-ratio:16/10;max-width:560px}}
+
+/* story: 1986 photo of the first taquería */
+.story-photo{margin:0}
+.story-photo img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,.45);filter:sepia(.12) contrast(1.03)}
+.story-photo figcaption{display:flex;align-items:baseline;gap:14px;margin-top:18px;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--cream-3)}
+.story-photo .year{font-family:var(--display);font-size:clamp(34px,3.4vw,46px);font-weight:600;letter-spacing:4px;line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}

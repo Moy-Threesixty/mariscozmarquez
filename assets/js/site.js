@@ -12,11 +12,11 @@
       navMenu: "Menu", navStory: "Our Story", navSpecials: "Specials", navVisit: "Visit",
       call: "Call", order: "View menu", directions: "Directions",
       heroTag: "Fresh Seafood & Tex-Mex · Cleveland, Texas",
-      heroLead: "Gulf oysters, aguachiles, towers and zarandeado — next to the Tex-Mex classics the family has always made.",
+      heroLead: "Gulf oysters, aguachiles, towers and zarandeado, next to the Tex-Mex classics the family has always made.",
       address: "Address", hours: "Hours", phone: "Phone",
       hoursSoon: "[Hours to confirm]", phoneSoon: "[Phone to confirm]",
       featEyebrow: "From our kitchen", featTitle: "House favorites",
-      featLead: "The plates people come back for — straight from our kitchen to your table.",
+      featLead: "The plates people come back for, straight from our kitchen to your table.",
       seeFull: "See the full menu",
       seaTitle: "Seafood", seaText: "Oysters, ceviches, aguachiles, cocktails, towers and seafood boil.",
       texTitle: "Tex-Mex", texText: "Fajitas, molcajete, enchiladas, taco plates and combination plates.",
@@ -24,8 +24,8 @@
       storyEyebrow: "Our story · Since 1986",
       storyTitle: "Three generations at the table",
       storyQuote: "“The z in Mariscoz is the z in Márquez.”",
-      storyP1: "In October 1986, a young couple opened a small taquería on the north side of Houston. They had little more than hard work, family and a dream. Over the years that taquería became a small chain, then full restaurants — and for four decades the family has served Mexico’s food the way it is served at home. It is the same cooking UNESCO recognized in 2010 as Intangible Cultural Heritage of Humanity: a tradition learned beside the stove and handed down from one generation to the next — from grandparents to children, and from them to grandchildren.",
-      storyP3: "Forty years after that first taquería, the third generation opens Mariscoz Márquez in Cleveland, Texas, and looks to the Pacific coast: Sinaloa-style aguachiles and ceviches, Nayarit’s zarandeado, fresh Gulf oysters — without leaving behind the Tex-Mex classics he grew up with. The z is no typo. It is the family name, and the promise that comes with it.",
+      storyP1: "In October 1986, a young couple opened a small taquería on the north side of Houston. They had little more than hard work, family and a dream. Over the years, that taquería grew into a small chain and then into full restaurants. For four decades, the family has served Mexican food the way it is served at home: recipes learned beside the stove and handed down from one generation to the next, from grandparents to children, and from children to grandchildren.",
+      storyP3: "Forty years after that first taquería, the third generation opens Mariscoz Márquez in Cleveland, Texas, with eyes on the Pacific coast: Sinaloa-style aguachiles and ceviches, zarandeado from Nayarit and fresh Gulf oysters. The Tex-Mex classics he grew up with keep their place at the table. The z is no typo. It is the family name, and the promise that comes with it.",
       statGen: "generations",
       statYears: "years in Houston kitchens",
       statName: "family name",
@@ -44,7 +44,7 @@
       soonTitle: "Brunch is coming", soonText: "We're preparing a weekend brunch menu. Follow us to be the first to know.",
       soonTag: "Soon",
       photo: "Photo",
-      seePhoto: "See photo", photoHint: "Tap a dish with the camera to see its photo — tap again to hide it"
+      seePhoto: "See photo", photoHint: "Tap a dish with the camera to see its photo. Tap again to hide it."
     },
     es: {
       navMenu: "Menú", navStory: "Historia", navSpecials: "Especiales", navVisit: "Visítanos",
@@ -62,8 +62,8 @@
       storyEyebrow: "Nuestra historia · Desde 1986",
       storyTitle: "Tres generaciones a la mesa",
       storyQuote: "“La z de Mariscoz es la z de Márquez.”",
-      storyP1: "En octubre de 1986, un joven matrimonio abrió una pequeña taquería en el norte de Houston. No tenían más que trabajo, familia y un sueño. Con los años, esa taquería se volvió una pequeña cadena y luego restaurantes completos, y desde hace cuatro décadas la familia sirve la cocina de México como se sirve en casa. Es la misma cocina que la UNESCO reconoció en 2010 como Patrimonio Cultural Inmaterial de la Humanidad: una tradición que se aprende junto al fogón y pasa de una generación a la siguiente, de los abuelos a los hijos y de los hijos a los nietos.",
-      storyP3: "Cuarenta años después de aquella primera taquería, la tercera generación abre Mariscoz Márquez en Cleveland, Texas, y mira hacia la costa del Pacífico: aguachiles y ceviches estilo Sinaloa, el zarandeado de Nayarit, ostiones frescos del Golfo… sin dejar atrás los clásicos Tex-Mex con los que creció. La z no es un error: es el apellido de la familia, y la promesa que viene con él.",
+      storyP1: "En octubre de 1986, un joven matrimonio abrió una pequeña taquería en el norte de Houston. Tenían poco más que trabajo, familia y un sueño. Con los años, esa taquería se convirtió en una pequeña cadena y después en restaurantes completos. Desde hace cuatro décadas, la familia sirve la comida mexicana como se sirve en casa: recetas aprendidas junto al fogón que pasan de una generación a otra, de los abuelos a los hijos y de los hijos a los nietos.",
+      storyP3: "Cuarenta años después de aquella primera taquería, la tercera generación abre Mariscoz Márquez en Cleveland, Texas, con la mirada puesta en la costa del Pacífico: aguachiles y ceviches estilo Sinaloa, zarandeado de Nayarit y ostiones frescos del Golfo. Los clásicos Tex-Mex con los que creció siguen teniendo su lugar en la mesa. La z no es un error. Es el apellido de la familia y la promesa que viene con él.",
       statGen: "generaciones",
       statYears: "años en cocinas de Houston",
       statName: "apellido",
@@ -82,7 +82,7 @@
       soonTitle: "Muy pronto: Brunch", soonText: "Estamos preparando un menú de brunch de fin de semana. Síguenos para enterarte primero.",
       soonTag: "Pronto",
       photo: "Foto",
-      seePhoto: "Ver foto", photoHint: "Toca un platillo con cámara para ver su foto — tócalo otra vez para ocultarla"
+      seePhoto: "Ver foto", photoHint: "Toca un platillo con cámara para ver su foto. Tócalo otra vez para ocultarla."
     }
   };
 
