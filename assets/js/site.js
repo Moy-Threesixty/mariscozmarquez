@@ -44,7 +44,7 @@
       soonTitle: "Brunch is coming", soonText: "We're preparing a weekend brunch menu. Follow us to be the first to know.",
       soonTag: "Soon",
       photo: "Photo",
-      seePhoto: "See photo", photoHint: "Tap a dish with the camera to see its photo"
+      seePhoto: "See photo", photoHint: "Tap a dish with the camera to see its photo — tap again to hide it"
     },
     es: {
       navMenu: "Menú", navStory: "Historia", navSpecials: "Especiales", navVisit: "Visítanos",
@@ -82,7 +82,7 @@
       soonTitle: "Muy pronto: Brunch", soonText: "Estamos preparando un menú de brunch de fin de semana. Síguenos para enterarte primero.",
       soonTag: "Pronto",
       photo: "Foto",
-      seePhoto: "Ver foto", photoHint: "Toca un platillo con cámara para ver su foto"
+      seePhoto: "Ver foto", photoHint: "Toca un platillo con cámara para ver su foto — tócalo otra vez para ocultarla"
     }
   };
 
@@ -250,6 +250,14 @@
   }
 
   /* ---------- Menu page ---------- */
+  // the 5 signature dishes shown big at the top of their section
+  var INSIGNIA = {
+    "Torre de Mariscos": "assets/img/food/torre-mariscos.webp",
+    "Camarones Roca": "assets/img/food/camarones-roca.webp",
+    "Fresh Raw Oysters": "assets/img/food/ostiones.webp",
+    "Caldo de Mariscos": "assets/img/food/caldo-mariscos.webp",
+    "Molcajete": "assets/img/food/molcajete.webp"
+  };
   var activeTab = null;
   function renderItem(it, sec) {
     if (it.group) return '<div class="group-label">' + esc(it.group[lang]) + "</div>";
@@ -260,16 +268,17 @@
       right = '<span class="price">' + esc(money(it.price)) + "</span>";
     }
     var desc = it[lang];
-    var pics = itemPhotos(it), name;
+    var pics = itemPhotos(it), name, key = sec.id + "|" + sec.items.indexOf(it);
     if (pics.length) {
-      var key = sec.id + "|" + sec.items.indexOf(it);
-      name = '<button type="button" class="item-name item-photo-btn" data-photo-key="' + key + '" aria-label="' + esc(T[lang].seePhoto + ": " + it.name) + '">' +
+      name = '<button type="button" class="item-name item-photo-btn" data-photo-key="' + key + '" aria-expanded="false" aria-controls="dr-' + key.replace("|", "-") + '" aria-label="' + esc(T[lang].seePhoto + ": " + it.name) + '">' +
         '<span>' + esc(it.name) + '</span>' + CAM_SM + (pics.length > 1 ? '<span class="pic-count">' + pics.length + "</span>" : "") + "</button>";
     } else {
       name = '<span class="item-name">' + esc(it.name) + "</span>";
     }
+    var drawer = pics.length ? '<div class="item-drawer" id="dr-' + key.replace("|", "-") + '" hidden>' + pics.map(function (src) {
+      return '<img data-src="' + esc(src) + '" alt="' + esc(it.name) + '">'; }).join("") + "</div>" : "";
     return '<div class="item' + (pics.length ? " has-photo" : "") + '"><div class="item-top">' + name + '<span class="item-lead" aria-hidden="true"></span>' + right + "</div>" +
-      (desc ? '<p class="item-desc">' + esc(desc) + "</p>" : "") + "</div>";
+      (desc ? '<p class="item-desc">' + esc(desc) + "</p>" : "") + drawer + "</div>";
   }
   function itemPhotos(it) { return it.photos ? it.photos : (it.photo ? [it.photo] : []); }
   function itemPriceText(it, sec) {
@@ -284,11 +293,10 @@
     var note = lang === "en" ? sec.noteEn : sec.noteEs;
     if (note) h += '<p class="note">' + esc(note) + "</p>";
     h += "</div>";
-    var feats = (sec.items || []).map(function (it, idx) { return { it: it, idx: idx }; }).filter(function (o) { return o.it.featured && itemPhotos(o.it).length; });
-    if (feats.length) h += '<div class="feat-row">' + feats.map(function (o) {
-      return '<button type="button" class="feat feat-btn" data-photo-key="' + sec.id + "|" + o.idx + '" aria-label="' + esc(T[lang].seePhoto + ": " + o.it.name) + '">' +
-        ph(o.it.name, itemPhotos(o.it)[0]) + '<span class="feat-cap"><span class="feat-name">' + esc(o.it.name) + '</span><span class="badge">' + T[lang].featured + "</span></span></button>";
-    }).join("") + "</div>";
+    var feats = (sec.items || []).filter(function (it) { return INSIGNIA[it.name]; });
+    if (feats.length) h += feats.map(function (it) {
+      return '<figure class="insignia">' + ph(it.name, INSIGNIA[it.name]) + '<figcaption><span class="feat-name">' + esc(it.name) + '</span><span class="badge">' + T[lang].featured + "</span></figcaption></figure>";
+    }).join("");
     if (sec.cols) h += '<div class="cols-head">' + sec.cols[lang].map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>";
     if (sec.items) h += sec.items.map(function (i) { return renderItem(i, sec); }).join("");
     if (sec.list) h += '<ul class="beer-list">' + sec.list.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>";
@@ -328,19 +336,17 @@
     watchReveal(body);
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".item-photo-btn, .feat-btn"); if (!b || !M) return;
-    var tab = M.tabs.filter(function (t) { return t.id === activeTab; })[0], slides = [], start = 0;
-    tab.sections.forEach(function (sec) {
-      (sec.items || []).forEach(function (it, idx) {
-        var pics = itemPhotos(it); if (!pics.length) return;
-        if (sec.id + "|" + idx === b.getAttribute("data-photo-key")) start = slides.length;
-        var desc = it[lang] || "", price = itemPriceText(it, sec);
-        pics.forEach(function (src, k) {
-          slides.push({ src: src, alt: it.name, title: it.name, meta: price, desc: desc, sub: pics.length > 1 ? (k + 1) + "/" + pics.length : "" });
-        });
-      });
-    });
-    LB.open(slides, start, b);
+    var b = e.target.closest && e.target.closest(".item-photo-btn"); if (!b) return;
+    var dr = document.getElementById(b.getAttribute("aria-controls")); if (!dr) return;
+    var open = b.getAttribute("aria-expanded") !== "true";
+    if (open) {
+      dr.querySelectorAll("img[data-src]").forEach(function (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); });
+      dr.hidden = false; requestAnimationFrame(function () { dr.classList.add("open"); });
+    } else {
+      dr.classList.remove("open"); setTimeout(function () { if (!dr.classList.contains("open")) dr.hidden = true; }, 350);
+    }
+    b.setAttribute("aria-expanded", String(open));
+    b.closest(".item").classList.toggle("is-open", open);
   });
 
   applyLang();

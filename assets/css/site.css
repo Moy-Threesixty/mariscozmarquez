@@ -423,7 +423,7 @@ a{color:inherit}
 /* =========================================================
    MENU: tap a dish to see its photo (no thumbnails beside names)
    ========================================================= */
-.item-photo-btn{display:inline-flex;align-items:baseline;gap:8px;padding:0;margin:0;border:0;background:none;color:inherit;cursor:zoom-in;text-align:left;
+.item-photo-btn{display:inline-flex;align-items:baseline;gap:8px;padding:0;margin:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left;
   font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.5px;min-height:28px}
 .item-photo-btn span:first-child{background-image:linear-gradient(var(--gold),var(--gold));background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .35s,color .25s}
 .item-photo-btn .cam{flex:0 0 auto;color:var(--gold);transform:translateY(2px);transition:transform .25s}
@@ -464,3 +464,17 @@ button.feat:hover .ph img{transform:scale(1.04)}
   button.feat{flex:0 0 78%;scroll-snap-align:start}
   .feat-row:not(:has(.feat + .feat)) button.feat{flex-basis:100%}
 }
+
+/* the 5 signature dishes: big, full width of the section */
+.insignia{margin:0 0 26px}
+.insignia .ph{aspect-ratio:4/3;border-radius:4px}
+.insignia figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.insignia .feat-name{font-size:20px}
+.insignia .badge{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--night);background:var(--gold-grad);padding:5px 12px;border-radius:999px}
+/* photo hidden under the dish name */
+.item-drawer{display:grid;gap:10px;margin-top:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .35s ease,margin-top .35s ease}
+.item-drawer.open{max-height:1400px;opacity:1;margin-top:14px}
+.item-drawer img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:#0E1D30}
+.item.is-open .item-photo-btn .cam{transform:translateY(2px) scale(1.15)}
+.item.is-open .item-photo-btn span:first-child{color:var(--gold-hi)}
+@media (min-width:861px){.item-drawer img{aspect-ratio:16/10;max-width:560px}}
