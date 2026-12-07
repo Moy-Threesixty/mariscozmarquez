@@ -16,20 +16,20 @@ window.MM_MENU = {
         {
           id: "antojitos", en: "Appetizers", es: "Antojitos",
           items: [
-            { name: "Camarones Roca", price: "18.99", featured: true, photo: "assets/img/food/camarones-roca.webp",
+            { name: "Camarones Roca", photo: "assets/img/menu/camarones-roca.webp", price: "18.99", featured: true,
               en: "Crispy tempura shrimp in a creamy chipotle sauce on a bed of guacamole",
               es: "Camarón crujiente en tempura con salsa cremosa de chipotle sobre cama de guacamole" },
-            { name: "Pulpitos a la Diabla", price: "18.99",
+            { name: "Pulpitos a la Diabla", photo: "assets/img/menu/pulpitos-a-la-diabla.webp", price: "18.99",
               en: "Seared baby octopus in a spicy chipotle sauce with bell pepper & onion",
               es: "Pulpitos sellados en salsa picante de chipotle con pimiento y cebolla" },
             { name: "Tiradito de Salmón", price: "19.99",
               en: "Thinly sliced salmon in spicy red-lime sauce, topped with red onion",
               es: "Salmón en láminas finas con salsa roja de limón picante y cebolla morada" },
-            { name: "Sashimi de Atún", price: "19.99",
+            { name: "Sashimi de Atún", photo: "assets/img/menu/sashimi-de-atun.webp", price: "19.99",
               en: "Tuna sashimi in a black soy-citrus sauce",
               es: "Sashimi de atún en salsa negra de soya y cítricos" },
             { name: "Camarones Botana", price: "15.99" },
-            { name: "Chicharrón Tilapia", price: "16.99" }
+            { name: "Chicharrón Tilapia", photo: "assets/img/menu/chicharron-de-pescado.webp", price: "16.99" }
           ]
         },
         {
@@ -37,14 +37,14 @@ window.MM_MENU = {
           noteEn: "Fresh Gulf oysters", noteEs: "Ostiones frescos del Golfo",
           cols: { en: ["½ dz", "1 dz"], es: ["½ doc", "1 doc"] },
           items: [
-            { name: "Fresh Raw Oysters", prices: ["12.99", "18.99"], featured: true, photo: "assets/img/food/ostiones.webp",
+            { name: "Fresh Raw Oysters", photo: "assets/img/menu/fresh-raw-oysters.webp", prices: ["12.99", "18.99"], featured: true,
               en: "Shucked to order, with cocktail sauce & lemon",
               es: "Abiertos al momento, con salsa cóctel y limón" },
             { name: "Ostiones Petroleros", prices: ["13.99", "19.99"],
               en: "Black Sinaloa sauce", es: "Salsa negra estilo Sinaloa" },
-            { name: "Ostiones Sinaloa", prices: ["18.99", "29.99"],
+            { name: "Ostiones Sinaloa", photo: "assets/img/menu/ostiones-sinaloa.webp", prices: ["18.99", "29.99"],
               en: "Topped with Sinaloa ceviche", es: "Cubiertos con ceviche Sinaloa" },
-            { name: "Chargrilled Oysters", prices: ["18.99", "29.99"], featured: true,
+            { name: "Chargrilled Oysters", photo: "assets/img/menu/chargrilled-oysters.webp", prices: ["18.99", "29.99"], featured: true,
               en: "Shrimp, crab, melted Parmesan cheese & Cajun seasoning",
               es: "Camarón, jaiba, queso parmesano gratinado y sazón cajún" },
             { name: "Grilled Chorizo Oysters", prices: ["18.99", "29.99"],
@@ -83,7 +83,7 @@ window.MM_MENU = {
         {
           id: "especialidades", en: "MM Specialties", es: "Especialidades MM",
           items: [
-            { name: "Torre de Mariscos", price: "29.99", featured: true, photo: "assets/img/food/torre-mariscos.webp",
+            { name: "Torre de Mariscos", price: "29.99", photo: "assets/img/food/torre-mariscos.webp", featured: true,
               en: "Layered tower of shrimp, octopus, fish & crab with cucumber, pineapple & pico",
               es: "Torre en capas de camarón, pulpo, pescado y jaiba con pepino, piña y pico" },
             { name: "Huachinango Zarandeado", price: "MKT", featured: true,
@@ -155,21 +155,21 @@ window.MM_MENU = {
             { name: "Pineapple Shrimp", price: "28.99",
               en: "Sautéed shrimp & pico in a pineapple, topped with melted white cheese",
               es: "Camarón salteado con pico, servido en piña con queso blanco gratinado" },
-            { name: "Shrimp Brochette", price: "23.99",
+            { name: "Shrimp Brochette", photo: "assets/img/menu/shrimp-brochette.webp", price: "23.99",
               en: "Six bacon-wrapped stuffed shrimp on a hot plate",
               es: "Seis camarones rellenos envueltos en tocino, en plato caliente" },
             { name: "Al Mojo de Ajo (Garlic)", price: "19.99" },
-            { name: "A la Diabla", price: "19.99" },
-            { name: "Coconut (Breaded)", price: "19.99" },
-            { name: "Grilled", price: "18.99" },
-            { name: "Breaded", price: "18.99" },
-            { name: "Shrimp Tacos", price: "18.99" },
+            { name: "A la Diabla", photo: "assets/img/menu/camarones-a-la-diabla.webp", price: "19.99" },
+            { name: "Coconut (Breaded)", photo: "assets/img/menu/coconut-shrimp.webp", price: "19.99" },
+            { name: "Grilled", photo: "assets/img/menu/grilled-shrimp.webp", price: "18.99" },
+            { name: "Breaded", photo: "assets/img/menu/breaded-shrimp.webp", price: "18.99" },
+            { name: "Shrimp Tacos", photo: "assets/img/menu/shrimp-tacos.webp", price: "18.99" },
             { group: { en: "Fish", es: "Pescado" } },
-            { name: "Mojarra Frita", price: "18.99", en: "Whole fried tilapia", es: "Mojarra entera frita" },
+            { name: "Mojarra Frita", photo: "assets/img/menu/mojarra-frita.webp", price: "18.99", en: "Whole fried tilapia", es: "Mojarra entera frita" },
             { name: "Al Mojo de Ajo (Garlic)", price: "18.99" },
             { name: "A la Diabla", price: "18.99" },
-            { name: "Grilled", price: "17.99" },
-            { name: "Breaded", price: "17.99" },
+            { name: "Grilled", photo: "assets/img/menu/grilled-fish.webp", price: "17.99" },
+            { name: "Breaded", photo: "assets/img/menu/breaded-fish.webp", price: "17.99" },
             { name: "Fish Tacos", price: "17.99" }
           ]
         },
@@ -179,9 +179,9 @@ window.MM_MENU = {
           noteEs: "Elige tu salsa: de la Casa o Cajún · Elige el picor: Medio / Picante / Extra Picante",
           cols: { en: ["½ lb", "1 lb"], es: ["½ lb", "1 lb"] },
           items: [
-            { name: "Shrimp", prices: ["10.99", "15.99"], featured: true },
+            { name: "Shrimp", photo: "assets/img/menu/shrimp-boil.webp", prices: ["10.99", "15.99"], featured: true },
             { name: "Crawfish", prices: ["", "MKT"] },
-            { name: "Snow Crab", prices: ["", "MKT"] },
+            { name: "Snow Crab", photo: "assets/img/menu/seafood-boil-snow-crab.webp", prices: ["", "MKT"] },
             { name: "Mussels", prices: ["", "MKT"] },
             { name: "Clams", prices: ["", "MKT"] },
             { group: { en: "Extras", es: "Extras" } },
@@ -197,7 +197,7 @@ window.MM_MENU = {
         {
           id: "caldos", en: "Seafood Soups", es: "Caldos",
           items: [
-            { name: "Caldo de Mariscos", price: "17.99", featured: true, photo: "assets/img/food/caldo-mariscos.webp", en: "Shrimp, fish, or mixed", es: "Camarón, pescado o mixto" },
+            { name: "Caldo de Mariscos", price: "17.99", photo: "assets/img/food/caldo-mariscos.webp", featured: true, en: "Shrimp, fish, or mixed", es: "Camarón, pescado o mixto" },
             { name: "Sopa Marinera", price: "26.99",
               en: "Shrimp, fish, crab, octopus & black mussels",
               es: "Camarón, pescado, jaiba, pulpo y mejillones negros" },
@@ -216,13 +216,13 @@ window.MM_MENU = {
         {
           id: "mexican-appetizers", en: "Mexican Appetizers", es: "Antojitos Mexicanos",
           items: [
-            { name: "Chicharrón Ribeye", price: "27.99" },
-            { name: "Chicharrón con Queso", price: "12.99" },
-            { name: "Queso Flameado (con chorizo)", price: "12.99" },
-            { name: "Deluxe Nachos", price: "12.99" },
-            { name: "Guacamole", price: "11.99" },
-            { name: "Aguachile Ribeye", price: "28.99" },
-            { name: "Chile con Queso", price: "7.99 / 9.99", en: "Small / Large", es: "Chico / Grande" }
+            { name: "Chicharrón Ribeye", photo: "assets/img/menu/chicharron-ribeye.webp", price: "27.99" },
+            { name: "Chicharrón con Queso", photo: "assets/img/menu/chicharron-con-queso.webp", price: "12.99" },
+            { name: "Queso Flameado (con chorizo)", photo: "assets/img/menu/queso-flameado.webp", price: "12.99" },
+            { name: "Deluxe Nachos", photo: "assets/img/menu/deluxe-nachos.webp", price: "12.99" },
+            { name: "Guacamole", photo: "assets/img/menu/guacamole.webp", price: "11.99" },
+            { name: "Aguachile Ribeye", photo: "assets/img/menu/aguachile-ribeye.webp", price: "28.99" },
+            { name: "Chile con Queso", photo: "assets/img/menu/chile-con-queso.webp", price: "7.99 / 9.99", en: "Small / Large", es: "Chico / Grande" }
           ]
         },
         {
@@ -230,13 +230,13 @@ window.MM_MENU = {
           noteEn: "Served with rice & refried beans · Protein: chicken fajita, shredded chicken, ground beef, or beef fajita",
           noteEs: "Con arroz y frijoles refritos · Proteína: fajita de pollo, pollo deshebrado, carne molida o fajita de res",
           items: [
-            { name: "Cheese Tex-Mex Enchiladas (3)", price: "11.99" },
+            { name: "Cheese Tex-Mex Enchiladas (3)", photo: "assets/img/menu/tex-mex-enchiladas.webp", price: "11.99" },
             { name: "Beef Tex-Mex Enchiladas (3)", price: "14.99" },
-            { name: "Enchiladas Verdes", price: "11.99", en: "Add protein +3", es: "Agrega proteína +3" },
+            { name: "Enchiladas Verdes", photo: "assets/img/menu/enchiladas-verdes.webp", price: "11.99", en: "Add protein +3", es: "Agrega proteína +3" },
             { name: "Entomatadas", price: "11.99",
               en: "Rolled in a mild tomato sauce · Add protein +3",
               es: "Bañadas en salsa suave de tomate · Agrega proteína +3" },
-            { name: "Enchiladas Mexicanas", price: "16.99",
+            { name: "Enchiladas Mexicanas", photo: "assets/img/menu/enchiladas-mexicanas.webp", price: "16.99",
               en: "Choice of chicken or beef fajita", es: "Fajita de pollo o de res" }
           ]
         },
@@ -245,31 +245,31 @@ window.MM_MENU = {
           noteEn: "Served with rice, refried beans, guacamole & pico de gallo",
           noteEs: "Con arroz, frijoles refritos, guacamole y pico de gallo",
           items: [
-            { name: "Tacos al Carbón", price: "15.99",
+            { name: "Tacos al Carbón", photo: "assets/img/menu/tacos-al-carbon.webp", price: "15.99",
               en: "Three tacos on corn or flour tortillas with your choice of meat",
               es: "Tres tacos en tortilla de maíz o harina con la carne de tu elección" },
-            { name: "Street Tacos", price: "15.99",
+            { name: "Street Tacos", photo: "assets/img/menu/street-tacos.webp", price: "15.99",
               en: "Five mini tacos served with grilled onion & charro beans",
               es: "Cinco taquitos con cebolla asada y frijoles charros" },
-            { name: "Christian Tacos", price: "16.99",
+            { name: "Christian Tacos", photo: "assets/img/menu/christian-tacos.webp", price: "16.99",
               en: "Three tacos with your choice of meat, served on a spread of refried beans and topped with grilled onions",
               es: "Tres tacos con la carne de tu elección, sobre frijoles refritos y con cebolla asada" },
-            { name: "Quesadilla Plate", price: "17.99",
+            { name: "Quesadilla Plate", photo: "assets/img/menu/quesadilla.webp", price: "17.99",
               en: "Choice of chicken or beef fajita", es: "Fajita de pollo o de res" },
-            { name: "Chimichanga", price: "16.99" }
+            { name: "Chimichanga", photo: "assets/img/menu/chimichanga.webp", price: "16.99" }
           ]
         },
         {
           id: "combinaciones", en: "Combination Plates", es: "Combinaciones",
           noteEn: "No substitutions", noteEs: "Sin sustituciones",
           items: [
-            { name: "El Gringo", price: "13.99",
+            { name: "El Gringo", photo: "assets/img/menu/el-gringo.webp", price: "13.99",
               en: "Two cheese enchiladas and one crispy taco, served with lettuce, tomato, rice and beans",
               es: "Dos enchiladas de queso y un taco dorado, con lechuga, tomate, arroz y frijoles" },
-            { name: "El Jefe", price: "17.99",
+            { name: "El Jefe", photo: "assets/img/menu/el-jefe.webp", price: "17.99",
               en: "Three shrimp brochette, one cheese enchilada, and one taco al carbón, served with charro beans",
               es: "Tres camarones brochette, una enchilada de queso y un taco al carbón, con frijoles charros" },
-            { name: "Los Compas", price: "13.99",
+            { name: "Los Compas", photo: "assets/img/menu/los-compas.webp", price: "13.99",
               en: "One chicken quesadilla on a flour tortilla, one cheese enchilada, and four ground beef nachos, served with charro beans",
               es: "Una quesadilla de pollo en tortilla de harina, una enchilada de queso y cuatro nachos de carne molida, con frijoles charros" }
           ]
@@ -280,10 +280,10 @@ window.MM_MENU = {
           noteEs: "Con arroz, frijoles charros, guacamole, pico de gallo y tortillas",
           cols: { en: ["For 1", "For 2", "For 4"], es: ["Para 1", "Para 2", "Para 4"] },
           items: [
-            { name: "Molcajete", prices: ["28.99", "52.99", ""], featured: true, photo: "assets/img/food/molcajete.webp",
+            { name: "Molcajete", photo: "assets/img/menu/molcajete.webp", prices: ["28.99", "52.99", ""], featured: true,
               en: "Mixed fajitas with cactus in green salsa, topped with melted white cheese, served in a hot stone bowl",
               es: "Fajitas mixtas con nopal en salsa verde y queso blanco gratinado, servidas en molcajete caliente" },
-            { name: "Chicken, Beef & Shrimp", prices: ["19.99", "38.99", "81.99"] },
+            { name: "Chicken, Beef & Shrimp", photo: "assets/img/menu/fajitas-beef-shrimp.webp", prices: ["19.99", "38.99", "81.99"] },
             { name: "Beef", prices: ["20.99", "39.99", ""] },
             { name: "Chicken", prices: ["18.99", "37.99", ""] },
             { name: "Mexican Steak", prices: ["16.99", "", ""] }
@@ -295,7 +295,7 @@ window.MM_MENU = {
           noteEs: "Carne a elegir: fajita, pollo, al pastor, pollo deshebrado o carne molida",
           items: [
             { name: "Taco", price: "3.99", en: "Served with lettuce and tomato", es: "Con lechuga y tomate" },
-            { name: "Gordita", price: "6.99", en: "Served with lettuce and tomato", es: "Con lechuga y tomate" },
+            { name: "Gordita", photo: "assets/img/menu/gordita.webp", price: "6.99", en: "Served with lettuce and tomato", es: "Con lechuga y tomate" },
             { name: "Texas Burrito", price: "17.99",
               en: "Refried beans, rice, lettuce, tomato, yellow cheese, sour cream & guacamole",
               es: "Frijoles refritos, arroz, lechuga, tomate, queso amarillo, crema y guacamole" },

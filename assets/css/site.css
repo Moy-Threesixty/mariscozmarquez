@@ -35,7 +35,8 @@ a{color:inherit}
 
 /* ---------- Type helpers ---------- */
 .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
-/* Sin rayas doradas decorativas en los subtítulos (decisión del cliente, 4 dic 2026) */
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.eyebrow.center::after{content:"";width:28px;height:1px;background:currentColor}
 .h-display{font-family:var(--display);font-weight:600;letter-spacing:1.5px;line-height:1.05;margin:0}
 .script{font-family:var(--script);font-style:italic;font-weight:500;color:var(--gold-hi)}
 .lead{color:var(--cream-2);font-size:17px;max-width:560px}
@@ -55,7 +56,8 @@ a{color:inherit}
 .site-header.scrolled,.site-header.solid{background:rgba(7,18,31,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:10px 0}
 .header-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(30,123,255,.55))}
+.brand img{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));transition:width .35s,height .35s}
+.site-header.scrolled .brand img,.site-header.solid .brand img{width:76px;height:76px}
 .brand span{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:2px;line-height:1.05}
 .brand small{display:block;font-family:var(--body);font-size:10px;font-weight:500;letter-spacing:3px;color:var(--gold)}
 .nav{display:flex;align-items:center;gap:28px}
@@ -97,7 +99,7 @@ a{color:inherit}
 
 /* ---------- Marquee band ---------- */
 .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--navy);overflow:hidden}
-.band-track{display:flex;gap:48px;padding:18px 0;white-space:nowrap;animation:marquee 26s linear infinite;width:max-content;will-change:transform}
+.band-track{display:flex;gap:48px;padding:18px 0;white-space:nowrap;animation:marquee 38s linear infinite;width:max-content}
 .band-track span{font-family:var(--display);font-size:15px;letter-spacing:4px;color:var(--cream-2);display:inline-flex;align-items:center;gap:48px}
 .band-track span::after{content:"✦";color:var(--gold);font-size:11px}
 @keyframes marquee{to{transform:translateX(-50%)}}
@@ -184,7 +186,7 @@ a{color:inherit}
 /* ---------- Footer ---------- */
 .site-footer{border-top:1px solid var(--line);background:var(--night);padding:80px 0 32px}
 .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
-.footer-brand img{width:110px;filter:drop-shadow(0 0 16px rgba(30,123,255,.5))}
+.footer-brand img{width:150px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
 .footer-brand .script{font-size:26px;display:block;margin-top:12px}
 .site-footer h4{margin:0 0 14px;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
 .site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--cream-2)}
@@ -290,7 +292,8 @@ a{color:inherit}
   .wrap{padding:0 16px}
   .brand span{font-size:14px}
   .brand small{display:none}
-  .brand img{width:44px;height:44px}
+  .brand img{width:70px;height:70px}
+  .site-header.scrolled .brand img,.site-header.solid .brand img{width:58px;height:58px}
   .lang button{padding:6px 8px}
   .lang button .code{display:none}
   .hero{padding-top:130px}
@@ -309,7 +312,6 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
-  .band-track{animation:marquee 26s linear infinite!important}
 }
 
 /* =========================================================
@@ -417,3 +419,34 @@ a{color:inherit}
 .hours-compact{display:block;line-height:1.7}
 .hours span:nth-child(even){color:var(--cream);font-variant-numeric:tabular-nums}
 .hours{font-size:16px}
+
+/* =========================================================
+   MENU: tap a dish to see its photo (no thumbnails beside names)
+   ========================================================= */
+.item-photo-btn{display:inline-flex;align-items:baseline;gap:8px;padding:0;margin:0;border:0;background:none;color:inherit;cursor:zoom-in;text-align:left;
+  font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.5px;min-height:28px}
+.item-photo-btn span:first-child{background-image:linear-gradient(var(--gold),var(--gold));background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .35s,color .25s}
+.item-photo-btn .cam{flex:0 0 auto;color:var(--gold);transform:translateY(2px);transition:transform .25s}
+.item-photo-btn .pic-count{font-family:var(--body);font-size:10px;font-weight:700;color:var(--gold);letter-spacing:1px}
+.item-photo-btn:hover span:first-child,.item-photo-btn:focus-visible span:first-child{color:var(--gold-hi);background-size:100% 1px}
+.item-photo-btn:hover .cam{transform:translateY(2px) scale(1.15)}
+.item-photo-btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px;border-radius:2px}
+.item.has-photo{position:relative}
+.photo-hint{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 48px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--cream-3)}
+.photo-hint svg{color:var(--gold)}
+.feat-row{display:none}
+
+/* Lightbox caption for dishes */
+.lb-cap{flex-direction:column;align-items:center;gap:6px;text-align:center;max-width:680px}
+.lb-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 16px}
+.lb-name{font-family:var(--display);font-size:22px;letter-spacing:1px;color:var(--cream)}
+.lb-meta{font-family:var(--display);font-size:17px;color:var(--gold)}
+.lb-meta:empty{display:none}
+.lb-desc{margin:0;font-family:var(--body);font-size:14px;line-height:1.55;color:var(--cream-2)}
+.lb-nav[hidden],.lb-count[hidden],.lb-desc[hidden]{display:none}
+.lb-img{max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px)}
+@media (max-width:560px){
+  .item-photo-btn{font-size:15.5px}
+  .lb-img{max-height:calc(100dvh - 300px)}
+  .lb-name{font-size:19px}
+}
