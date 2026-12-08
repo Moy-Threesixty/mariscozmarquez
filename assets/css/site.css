@@ -505,3 +505,17 @@ button.feat:hover .ph img{transform:scale(1.04)}
 .lp-btns button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px;border-radius:999px;border:1px solid rgba(226,170,69,.55);background:transparent;color:var(--cream);font:700 14px var(--body);letter-spacing:1px;cursor:pointer;transition:background .25s,color .25s}
 .lp-btns button:hover,.lp-btns button:focus-visible{background:var(--gold-grad);color:var(--night);outline:none}
 .lp-btns svg{width:24px;height:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+
+/* Visit: storefront photo with the directions card on top */
+.map-photo{overflow:hidden;padding:0;align-items:flex-end;justify-content:flex-start;background:var(--navy);border-radius:4px}
+.map-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 55%;transition:transform .8s ease}
+.map-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,18,31,0) 45%,rgba(7,18,31,.55) 75%,rgba(7,18,31,.85))}
+.map-photo:hover img{transform:scale(1.03)}
+.map-card{position:relative;z-index:1;display:flex;align-items:center;gap:16px;margin:22px;padding:16px 20px;border-radius:12px;background:rgba(7,18,31,.82);border:1px solid rgba(226,170,69,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(0,0,0,.45);text-align:left}
+.map-card .gpin{flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.map-txt{display:flex;flex-direction:column;gap:4px}
+.map-txt strong{font-family:var(--display);font-size:19px;letter-spacing:1px;color:var(--cream)}
+.map-addr{font-size:14px;color:var(--cream-2)}
+.map-go{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-hi,#F8DA8A)}
+.map-photo:hover .map-go{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:600px){.map-photo{min-height:340px}.map-card{margin:14px;padding:14px 16px;gap:12px}.map-txt strong{font-size:17px}}
