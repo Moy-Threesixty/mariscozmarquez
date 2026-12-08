@@ -295,7 +295,8 @@
     h += "</div>";
     var feats = (sec.items || []).filter(function (it) { return INSIGNIA[it.name]; });
     if (feats.length) h += feats.map(function (it) {
-      return '<figure class="insignia">' + ph(it.name, INSIGNIA[it.name]) + '<figcaption><span class="feat-name">' + esc(it.name) + '</span><span class="badge">' + T[lang].featured + "</span></figcaption></figure>";
+      return '<figure class="insignia"><button type="button" class="insignia-zoom" data-sec="' + sec.id + '" data-idx="' + sec.items.indexOf(it) + '" aria-label="' + esc(T[lang].seePhoto + ": " + it.name) + '">' + ph(it.name, INSIGNIA[it.name]) +
+        '<span class="zoom-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>' + '<figcaption><span class="feat-name">' + esc(it.name) + '</span><span class="badge">' + T[lang].featured + "</span></figcaption></figure>";
     }).join("");
     if (sec.cols) h += '<div class="cols-head">' + sec.cols[lang].map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>";
     if (sec.items) h += sec.items.map(function (i) { return renderItem(i, sec); }).join("");
@@ -335,6 +336,14 @@
     });
     watchReveal(body);
   }
+  // tap a signature photo: open it big and complete
+  document.addEventListener("click", function (e) {
+    var z = e.target.closest && e.target.closest(".insignia-zoom"); if (!z) return;
+    var sec = null; (window.MM_MENU.tabs || []).forEach(function (t) { t.sections.forEach(function (x) { if (x.id === z.getAttribute("data-sec")) sec = x; }); });
+    if (!sec) return;
+    var it = sec.items[+z.getAttribute("data-idx")];
+    LB.open([{ src: INSIGNIA[it.name], title: it.name, alt: it.name, meta: itemPriceText(it, sec), desc: it[lang] || "" }], 0, z);
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".item-photo-btn"); if (!b) return;
     var dr = document.getElementById(b.getAttribute("aria-controls")); if (!dr) return;
