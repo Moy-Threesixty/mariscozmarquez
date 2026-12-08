@@ -86,8 +86,9 @@
     }
   };
 
-  var lang = "en";
+  var lang = "en", langChosen = false;
   try { lang = localStorage.getItem("mm-lang") || ""; } catch (e) { lang = ""; }
+  langChosen = lang === "en" || lang === "es";
   if (lang !== "en" && lang !== "es") {
     lang = ((navigator.language || "en").toLowerCase().indexOf("es") === 0) ? "es" : "en";
   }
@@ -191,6 +192,30 @@
       applyLang();
     });
   });
+
+  /* ---------- First visit: ask which language ---------- */
+  function langPicker() {
+    if (langChosen) return;
+    var flag = function (code) { var b = document.querySelector('.lang button[data-set="' + code + '"] svg'); return b ? b.outerHTML : ""; };
+    var w = document.createElement("div");
+    w.className = "lang-pick"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "lp-t");
+    w.innerHTML = '<div class="lp-card"><img src="assets/img/logo-sm.webp?v=11" alt="" width="96" height="94">' +
+      '<p class="lp-t" id="lp-t">Choose your language<span>Elige tu idioma</span></p>' +
+      '<div class="lp-btns"><button type="button" data-pick="en">' + flag("en") + '<span>English</span></button>' +
+      '<button type="button" data-pick="es">' + flag("es") + '<span>Español</span></button></div></div>';
+    document.body.appendChild(w);
+    document.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(function () { w.classList.add("on"); });
+    var first = w.querySelector('[data-pick="' + lang + '"]'); if (first) first.focus();
+    w.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pick]"); if (!b) return;
+      lang = b.getAttribute("data-pick"); langChosen = true;
+      try { localStorage.setItem("mm-lang", lang); } catch (err) {}
+      applyLang();
+      w.classList.remove("on"); document.documentElement.style.overflow = "";
+      setTimeout(function () { w.remove(); }, 400);
+    });
+  }
 
   /* ---------- Header + mobile nav ---------- */
   var header = document.querySelector(".site-header");
@@ -359,6 +384,7 @@
   });
 
   applyLang();
+  langPicker();
   watchReveal();
   /* ---------- Gallery: click a photo to see it whole ---------- */
   (function () {
