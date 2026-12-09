@@ -500,8 +500,8 @@ button.feat:hover .ph img{transform:scale(1.04)}
 .lp-t{margin:0 0 22px;font-family:var(--display);font-size:22px;letter-spacing:1px;color:var(--cream)}
 .lp-t span{display:block;margin-top:6px;font-family:var(--script);font-style:italic;font-size:21px;letter-spacing:0;color:var(--gold-hi,#F8DA8A)}
 .lp-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lp-btns button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px;border-radius:999px;border:1px solid rgba(226,170,69,.55);background:transparent;color:var(--cream);font:700 14px var(--body);letter-spacing:1px;cursor:pointer;transition:background .25s,color .25s}
-.lp-btns button:hover,.lp-btns button:focus-visible{background:var(--gold-grad);color:var(--night);outline:none}
+.lp-btns button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.35);color:var(--cream);font:700 14px var(--body);letter-spacing:1px;cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s}
+.lp-btns button:hover,.lp-btns button:focus-visible{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border-color:rgba(248,218,138,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 3px rgba(248,218,138,.12),0 10px 28px rgba(0,0,0,.4);color:#fff;outline:none}
 .lp-btns svg{width:24px;height:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 
 /* Visit: storefront photo with the directions card on top */
