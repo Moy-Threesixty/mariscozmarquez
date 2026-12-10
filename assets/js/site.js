@@ -278,7 +278,7 @@
   // the 5 signature dishes shown big at the top of their section
   var INSIGNIA = {
     "Torre de Mariscos": "assets/img/food/torre-mariscos.webp",
-    "Camarones Roca": "assets/img/food/camarones-roca.webp",
+    "Camarones Roca": "assets/img/food/camarones-roca-limpia.webp",
     "Fresh Raw Oysters": "assets/img/food/ostiones.webp",
     "Caldo de Mariscos": "assets/img/food/caldo-mariscos.webp",
     "Molcajete": "assets/img/food/molcajete.webp"
