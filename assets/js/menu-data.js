@@ -138,10 +138,10 @@ window.MM_MENU = {
               es: "Ceviche tradicional de pescado, camarón o mixto con pico de gallo" },
             { name: "Jaiba", price: "6.99", en: "Crab salad over a mayo spread", es: "Ensalada de jaiba sobre base de mayonesa" },
             { name: "Atún", photo: "assets/img/menu/tostada-de-atun.webp", price: "6.99", en: "Cubed tuna with red onion over a chipotle spread", es: "Atún en cubos con cebolla morada sobre base de chipotle" },
-            { name: "Sinaloa", price: "6.99",
+            { name: "Sinaloa", photo: "assets/img/menu/tostada-sinaloa.webp", price: "6.99",
               en: "Fish, shrimp, or mixed ceviche with pineapple, cucumber & pico de gallo tossed in our dark michelada-soy sauce. Choice of spicy or mild",
               es: "Ceviche de pescado, camarón o mixto con piña, pepino y pico de gallo en nuestra salsa negra de michelada y soya. Picante o suave" },
-            { name: "Roca (Firecracker)", price: "10.99",
+            { name: "Roca (Firecracker)", photo: "assets/img/menu/tostada-roca.webp", price: "10.99",
               en: "Crispy breaded shrimp over a guacamole spread", es: "Camarón empanizado crujiente sobre guacamole" }
           ]
         },
@@ -150,7 +150,7 @@ window.MM_MENU = {
           noteEn: "All plates served with white rice, fries, salad & bread",
           noteEs: "Todos los platillos incluyen arroz blanco, papas, ensalada y pan",
           items: [
-            { name: "Seafood Platter", price: "23.99", en: "Fish, shrimp, and oysters", es: "Pescado, camarón y ostiones" },
+            { name: "Seafood Platter", photo: "assets/img/menu/seafood-platter.webp", price: "23.99", en: "Fish, shrimp, and oysters", es: "Pescado, camarón y ostiones" },
             { group: { en: "Shrimp · eight per plate", es: "Camarones · ocho por plato" } },
             { name: "Pineapple Shrimp", price: "28.99",
               en: "Sautéed shrimp & pico in a pineapple, topped with melted white cheese",
@@ -160,7 +160,7 @@ window.MM_MENU = {
               es: "Seis camarones rellenos envueltos en tocino, en plato caliente" },
             { name: "Al Mojo de Ajo (Garlic)", price: "19.99" },
             { name: "A la Diabla", photo: "assets/img/menu/camarones-a-la-diabla.webp", price: "19.99" },
-            { name: "Coconut (Breaded)", photo: "assets/img/menu/coconut-shrimp.webp", price: "19.99" },
+            { name: "Coconut (Breaded)", price: "19.99" },
             { name: "Grilled", photo: "assets/img/menu/grilled-shrimp.webp", price: "18.99" },
             { name: "Breaded", photo: "assets/img/menu/breaded-shrimp.webp", price: "18.99" },
             { name: "Shrimp Tacos", photo: "assets/img/menu/shrimp-tacos.webp", price: "18.99" },
