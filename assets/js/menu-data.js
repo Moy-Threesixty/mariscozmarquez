@@ -28,7 +28,7 @@ window.MM_MENU = {
             { name: "Sashimi de Atún", photo: "assets/img/menu/sashimi-de-atun.webp", price: "19.99",
               en: "Tuna sashimi in a black soy-citrus sauce",
               es: "Sashimi de atún en salsa negra de soya y cítricos" },
-            { name: "Camarones Botana", price: "15.99" },
+            { name: "Camarones Botana", photo: "assets/img/menu/shrimp-boil.webp", price: "15.99" },
             { name: "Chicharrón Tilapia", photo: "assets/img/menu/chicharron-de-pescado.webp", price: "16.99" }
           ]
         },
@@ -63,13 +63,13 @@ window.MM_MENU = {
             { name: "Ceviche en Piña", photo: "assets/img/menu/ceviche-en-pina.webp", price: "32.99", featured: true,
               en: "Served in a fresh pineapple, topped with three jumbo shrimp",
               es: "Servido en una piña fresca, con tres camarones jumbo encima" },
-            { name: "De la Sierra", photo: "assets/img/menu/ceviche-de-la-sierra.webp", price: "17.99",
+            { name: "De la Sierra", price: "17.99",
               en: "Sinaloa-style ceviche with carrot, cucumber, tomato, onion & cilantro",
               es: "Ceviche estilo Sinaloa con zanahoria, pepino, tomate, cebolla y cilantro" },
             { name: "Sinaloa", photo: "assets/img/menu/ceviche-sinaloa.webp", price: "17.99",
               en: "Ceviche with pineapple, cucumber & pico de gallo tossed in our dark michelada-soy sauce. Choice of spicy or mild",
               es: "Ceviche con piña, pepino y pico de gallo en nuestra salsa negra de michelada y soya. Picante o suave" },
-            { name: "Mango Habanero", price: "17.99",
+            { name: "Mango Habanero", photo: "assets/img/menu/ceviche-mango-habanero.webp", price: "17.99",
               en: "Ceviche in our sweet & spicy mango-habanero sauce",
               es: "Ceviche en nuestra salsa dulce y picante de mango habanero" },
             { name: "Verde", price: "17.99",
@@ -201,7 +201,7 @@ window.MM_MENU = {
             { name: "Sopa Marinera", price: "26.99",
               en: "Shrimp, fish, crab, octopus & black mussels",
               es: "Camarón, pescado, jaiba, pulpo y mejillones negros" },
-            { name: "Consomé", price: "6.99" },
+            { name: "Consomé", photo: "assets/img/menu/consome.webp", price: "6.99" },
             { name: "Menudo", price: "16.99" }
           ]
         }
@@ -230,8 +230,8 @@ window.MM_MENU = {
           noteEn: "Served with rice & refried beans · Protein: chicken fajita, shredded chicken, ground beef, or beef fajita",
           noteEs: "Con arroz y frijoles refritos · Proteína: fajita de pollo, pollo deshebrado, carne molida o fajita de res",
           items: [
-            { name: "Cheese Tex-Mex Enchiladas (3)", photo: "assets/img/menu/tex-mex-enchiladas.webp", price: "11.99" },
-            { name: "Beef Tex-Mex Enchiladas (3)", price: "14.99" },
+            { name: "Cheese Tex-Mex Enchiladas (3)", price: "11.99" },
+            { name: "Beef Tex-Mex Enchiladas (3)", photo: "assets/img/menu/beef-tex-mex-enchiladas.webp", price: "14.99" },
             { name: "Enchiladas Verdes", photo: "assets/img/menu/enchiladas-verdes.webp", price: "11.99", en: "Add protein +3", es: "Agrega proteína +3" },
             { name: "Entomatadas", price: "11.99",
               en: "Rolled in a mild tomato sauce · Add protein +3",
@@ -254,7 +254,7 @@ window.MM_MENU = {
             { name: "Christian Tacos", photo: "assets/img/menu/christian-tacos.webp", price: "16.99",
               en: "Three tacos with your choice of meat, served on a spread of refried beans and topped with grilled onions",
               es: "Tres tacos con la carne de tu elección, sobre frijoles refritos y con cebolla asada" },
-            { name: "Quesadilla Plate", photo: "assets/img/menu/quesadilla.webp", price: "17.99",
+            { name: "Quesadilla Plate", price: "17.99",
               en: "Choice of chicken or beef fajita", es: "Fajita de pollo o de res" },
             { name: "Chimichanga", photo: "assets/img/menu/chimichanga.webp", price: "16.99" }
           ]
@@ -284,7 +284,7 @@ window.MM_MENU = {
               en: "Mixed fajitas with cactus in green salsa, topped with melted white cheese, served in a hot stone bowl",
               es: "Fajitas mixtas con nopal en salsa verde y queso blanco gratinado, servidas en molcajete caliente" },
             { name: "Chicken, Beef & Shrimp", photo: "assets/img/menu/fajitas-beef-shrimp.webp", prices: ["19.99", "38.99", "81.99"] },
-            { name: "Beef", prices: ["20.99", "39.99", ""] },
+            { name: "Beef", photo: "assets/img/menu/fajitas-beef.webp", prices: ["20.99", "39.99", ""] },
             { name: "Chicken", prices: ["18.99", "37.99", ""] },
             { name: "Mexican Steak", prices: ["16.99", "", ""] }
           ]
@@ -294,13 +294,13 @@ window.MM_MENU = {
           noteEn: "Choice of meat: fajita, chicken, al pastor, shredded chicken, or ground beef",
           noteEs: "Carne a elegir: fajita, pollo, al pastor, pollo deshebrado o carne molida",
           items: [
-            { name: "Taco", price: "3.99", en: "Served with lettuce and tomato", es: "Con lechuga y tomate" },
+            { name: "Taco", photo: "assets/img/menu/taco.webp", price: "3.99", en: "Served with lettuce and tomato", es: "Con lechuga y tomate" },
             { name: "Gordita", photo: "assets/img/menu/gordita.webp", price: "6.99", en: "Served with lettuce and tomato", es: "Con lechuga y tomate" },
             { name: "Texas Burrito", price: "17.99",
               en: "Refried beans, rice, lettuce, tomato, yellow cheese, sour cream & guacamole",
               es: "Frijoles refritos, arroz, lechuga, tomate, queso amarillo, crema y guacamole" },
-            { name: "Quesadilla", price: "5.99" },
-            { name: "Texas Quesadilla", price: "13.99" }
+            { name: "Quesadilla", photo: "assets/img/menu/quesadilla-individual.webp", price: "5.99" },
+            { name: "Texas Quesadilla", photo: "assets/img/menu/texas-quesadilla.webp", price: "13.99" }
           ]
         },
         {
