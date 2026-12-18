@@ -558,3 +558,5 @@ button.feat:hover .ph img{transform:scale(1.04)}
 .menu-section.highlight{position:relative;overflow:hidden;isolation:isolate}
 .menu-section.highlight::before{content:"";position:absolute;top:-6%;right:-8%;width:62%;aspect-ratio:705/540;z-index:-1;background:url(../img/mural-marca-agua.webp) right top/contain no-repeat;opacity:.14;pointer-events:none}
 @media (max-width:600px){.menu-section.highlight::before{width:88%;top:-3%;right:-14%;opacity:.12}}
+.is-holiday .hero{padding-top:220px}
+@media (max-width:860px){.is-holiday .hero{padding-top:160px}}

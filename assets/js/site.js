@@ -234,7 +234,7 @@
       // more sparkles near the top, fewer over the text at the bottom
       var y = Math.pow(Math.random(), 1.7) * H * 0.85;
       return { x: Math.random() * W, y: any ? y : H * (0.2 + Math.random() * 0.5), r: 0.6 + Math.random() * 1.8,
-        ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 1.4, vy: -(0.05 + Math.random() * 0.18), vx: (Math.random() - 0.5) * 0.08,
+        ph: Math.random() * 6.28, sp: 1.2 + Math.random() * 2.2, vy: -(0.18 + Math.random() * 0.42), vx: (Math.random() - 0.5) * 0.22,
         star: Math.random() < 0.18 };
     }
     function draw(t) {
