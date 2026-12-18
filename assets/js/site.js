@@ -193,6 +193,72 @@
     });
   });
 
+  /* ---------- Holidays: Dec 1 to Jan 6, turns itself off ---------- */
+  function holiday() {
+    var d = new Date(), m = d.getMonth(), day = d.getDate();
+    var on = (m === 11) || (m === 0 && day <= 6) || /[?&]holiday=1/.test(location.search);
+    if (!on || /[?&]holiday=0/.test(location.search)) return;
+    document.body.classList.add("is-holiday");
+    var bar = document.querySelector(".holiday-bar"); if (bar) bar.hidden = false;
+    // Santa hat on the header logo
+    var logo = document.querySelector(".site-header .brand img");
+    if (logo && !document.querySelector(".santa-hat")) {
+      var wrapL = document.createElement("span"); wrapL.className = "brand-logo";
+      logo.parentNode.insertBefore(wrapL, logo); wrapL.appendChild(logo);
+      wrapL.insertAdjacentHTML("beforeend", '<svg class="santa-hat" viewBox="0 0 120 100" aria-hidden="true">' +
+        '<defs><linearGradient id="hatR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5333B"/><stop offset=".55" stop-color="#C21D2A"/><stop offset="1" stop-color="#8E1220"/></linearGradient>' +
+        '<radialGradient id="fur" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F1EDE6"/><stop offset="1" stop-color="#D8D2C8"/></radialGradient></defs>' +
+        '<path d="M14 74 C22 44 44 18 72 14 C90 12 104 22 108 40 C100 32 90 30 84 34 C80 48 88 64 96 72 Z" fill="url(#hatR)"/>' +
+        '<path d="M30 52 C42 30 60 20 76 19" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5" stroke-linecap="round"/>' +
+        '<rect x="6" y="66" width="98" height="22" rx="11" fill="url(#fur)"/>' +
+        '<path d="M14 72 q6 -4 12 0 q6 -4 12 0 q6 -4 12 0 q6 -4 12 0 q6 -4 12 0 q6 -4 12 0 q6 -4 10 0" fill="none" stroke="rgba(180,170,160,.45)" stroke-width="1.5"/>' +
+        '<circle cx="106" cy="44" r="11" fill="url(#fur)"/></svg>');
+    }
+    // "Happy Holidays" over the hero title
+    var tag = document.querySelector(".hero .eyebrow");
+    if (tag && !document.querySelector(".hero-holiday")) {
+      tag.insertAdjacentHTML("beforebegin", '<p class="hero-holiday"><span class="hh-star" aria-hidden="true">✦</span><span data-en="Happy Holidays" data-es="Felices Fiestas">' + (lang === "es" ? "Felices Fiestas" : "Happy Holidays") + '</span><span class="hh-star" aria-hidden="true">✦</span></p>');
+    }
+    var cv = document.querySelector(".hero-sparkle"); if (!cv || !cv.getContext) return;
+    cv.hidden = false;
+    var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, P = [];
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function size() {
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(70, Math.max(28, W * H / 22000)));
+      P = []; for (var i = 0; i < n; i++) P.push(make(true));
+    }
+    function make(any) {
+      // more sparkles near the top, fewer over the text at the bottom
+      var y = Math.pow(Math.random(), 1.7) * H * 0.85;
+      return { x: Math.random() * W, y: any ? y : H * (0.2 + Math.random() * 0.5), r: 0.6 + Math.random() * 1.8,
+        ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 1.4, vy: -(0.05 + Math.random() * 0.18), vx: (Math.random() - 0.5) * 0.08,
+        star: Math.random() < 0.18 };
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i], a = still ? 0.75 : 0.25 + 0.75 * Math.pow((Math.sin(t / 1000 * p.sp + p.ph) + 1) / 2, 2);
+        if (!still) { p.y += p.vy; p.x += p.vx; if (p.y < -10) { P[i] = make(false); P[i].y = H * 0.85; continue; } }
+        var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
+        g.addColorStop(0, "rgba(255,226,150," + (0.9 * a) + ")"); g.addColorStop(0.35, "rgba(226,170,69," + (0.35 * a) + ")"); g.addColorStop(1, "rgba(226,170,69,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 6, 0, 6.283); ctx.fill();
+        if (p.star && a > 0.6) {
+          ctx.strokeStyle = "rgba(255,236,180," + ((a - 0.6) * 1.6) + ")"; ctx.lineWidth = 0.8;
+          var L = p.r * 7 * a; ctx.beginPath(); ctx.moveTo(p.x - L, p.y); ctx.lineTo(p.x + L, p.y); ctx.moveTo(p.x, p.y - L); ctx.lineTo(p.x, p.y + L); ctx.stroke();
+        }
+      }
+    }
+    var visible = true, raf = 0;
+    function loop(t) { draw(t); raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; }
+    size(); window.addEventListener("resize", size);
+    if (still) { draw(0); return; }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop); });
+    raf = requestAnimationFrame(loop);
+  }
+
   /* ---------- First visit: ask which language ---------- */
   function langPicker() {
     if (langChosen) return;
@@ -384,6 +450,7 @@
   });
 
   applyLang();
+  holiday();
   langPicker();
   watchReveal();
   /* ---------- Gallery: click a photo to see it whole ---------- */
