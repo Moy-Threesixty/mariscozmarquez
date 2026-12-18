@@ -548,3 +548,9 @@ button.feat:hover .ph img{transform:scale(1.04)}
 .bar-banner.tall{max-width:420px}
 .bar-banner.tall .ph{aspect-ratio:4/5}
 .bar-banner.tall .ph img{object-position:50% 62%}
+
+/* the restaurant's fish mural behind "Visit us" */
+.has-mural{position:relative;isolation:isolate;overflow:hidden}
+.has-mural::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../img/mural-pescado.webp) left center/cover no-repeat;opacity:.55}
+.has-mural::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,18,31,.55) 0%,rgba(7,18,31,.78) 45%,rgba(7,18,31,.97) 70%),linear-gradient(180deg,#07121F 0%,rgba(7,18,31,0) 14%,rgba(7,18,31,0) 86%,#07121F 100%)}
+@media (max-width:860px){.has-mural::before{background-position:30% top;background-size:auto 70%;}.has-mural::after{background:linear-gradient(180deg,#07121F 0%,rgba(7,18,31,.6) 12%,rgba(7,18,31,.82) 45%,#07121F 75%)}}
