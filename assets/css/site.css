@@ -531,9 +531,13 @@ button.feat:hover .ph img{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){.hb-star{animation:none;opacity:.8}}
 
 .brand-logo{position:relative;display:inline-block;flex:none;line-height:0}
-.santa-hat{position:absolute;width:62%;top:-30%;right:-20%;transform:rotate(18deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));pointer-events:none;animation:hatIn .9s cubic-bezier(.2,1.4,.4,1) .3s both}
-@keyframes hatIn{from{opacity:0;transform:translateY(-16px) rotate(4deg)}to{opacity:1;transform:rotate(18deg)}}
-.hero-holiday{display:inline-flex;align-items:center;gap:12px;margin:0 0 14px;font-family:var(--script);font-style:italic;font-size:clamp(28px,3.2vw,42px);line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.santa-hat{position:absolute;left:-50%;top:-50%;width:200%;height:200%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));pointer-events:none;animation:hatIn .9s cubic-bezier(.2,1.4,.4,1) .3s both}
+@keyframes hatIn{from{opacity:0;transform:translateY(-14%)}to{opacity:1;transform:none}}
+.hero-holiday{display:flex;width:max-content;max-width:100%;align-items:center;gap:12px;margin:0 0 14px;font-family:var(--script);font-style:italic;font-size:clamp(28px,3.2vw,42px);line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .hero-holiday .hh-star{font-style:normal;font-size:.42em;-webkit-text-fill-color:#F8DA8A;color:#F8DA8A;animation:hbTw 2.4s ease-in-out infinite}
 .hero-holiday .hh-star:last-child{animation-delay:1.2s}
 @media (prefers-reduced-motion:reduce){.santa-hat{animation:none}.hero-holiday .hh-star{animation:none}}
+.is-holiday .site-header .header-row{padding-top:26px;transition:padding .35s}
+.is-holiday .site-header.scrolled .header-row,.is-holiday .site-header.solid .header-row{padding-top:16px}
+@media (max-width:600px){.is-holiday .site-header .header-row{padding-top:18px}.is-holiday .site-header.scrolled .header-row{padding-top:12px}}
+@media (max-width:860px){.is-holiday .hero-inner{padding-top:48px}}
