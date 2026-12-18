@@ -445,7 +445,7 @@
     var open = b.getAttribute("aria-expanded") !== "true";
     if (open) {
       dr.querySelectorAll("img[data-src]").forEach(function (im) {
-        im.addEventListener("load", function () { if (im.naturalHeight > im.naturalWidth) im.classList.add("tall"); });
+        im.addEventListener("load", function () { if (im.naturalHeight > im.naturalWidth) { im.classList.add("tall"); im.style.aspectRatio = String(Math.max(im.naturalWidth / im.naturalHeight, 2 / 3)); } });
         im.src = im.getAttribute("data-src"); im.removeAttribute("data-src");
       });
       dr.hidden = false; requestAnimationFrame(function () { dr.classList.add("open"); });

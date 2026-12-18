@@ -401,8 +401,19 @@ window.MM_MENU = {
           id: "cerveza", en: "Beer", es: "Cerveza",
           banner: { src: "assets/img/menu/drinks/cerveza-sal.webp", en: "Ice cold, with a salted rim", es: "Bien fría y con borde de sal", tall: true },
           noteEn: "All beer 5.25", noteEs: "Todas las cervezas 5.25",
-          list: ["Modelo Especial", "Corona", "Dos XX", "Pacifico", "Victoria", "Michelob Ultra",
-                 "Bud Light", "Miller Lite", "Coors Light", "Budweiser", "Import Bucket", "Domestic Bucket"]
+          items: [
+            { name: "Modelo Especial", photo: "assets/img/menu/beer/modelo.webp", price: "5.25" },
+            { name: "Corona", photo: "assets/img/menu/beer/corona.webp", price: "5.25" },
+            { name: "Dos XX", photo: "assets/img/menu/beer/dos-equis.webp", price: "5.25" },
+            { name: "Pacifico", photo: "assets/img/menu/beer/pacifico.webp", price: "5.25" },
+            { name: "Victoria", photo: "assets/img/menu/beer/victoria.webp", price: "5.25" },
+            { name: "Michelob Ultra", photo: "assets/img/menu/beer/michelob-ultra.webp", price: "5.25" },
+            { name: "Bud Light", photo: "assets/img/menu/beer/bud-light.webp", price: "5.25" },
+            { name: "Miller Lite", photo: "assets/img/menu/beer/miller-lite.webp", price: "5.25" },
+            { name: "Coors Light", photo: "assets/img/menu/beer/coors-light.webp", price: "5.25" },
+            { name: "Budweiser", photo: "assets/img/menu/beer/budweiser.webp", price: "5.25" }
+          ],
+          list: ["Import Bucket", "Domestic Bucket"]
         },
         {
           id: "bebidas", en: "Beverages", es: "Bebidas",
