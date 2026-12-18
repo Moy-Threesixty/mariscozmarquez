@@ -200,6 +200,8 @@
     if (!on || /[?&]holiday=0/.test(location.search)) return;
     document.body.classList.add("is-holiday");
     var bar = document.querySelector(".holiday-bar"); if (bar) bar.hidden = false;
+    // Santa hat on the browser-tab icon too
+    document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.href = /48/.test(l.getAttribute("sizes") || "") ? "favicon-holiday-48.png" : "favicon-holiday-192.png"; });
     // the header is taller in December: keep the sticky menu tabs right below it
     var hdr = document.querySelector(".site-header"), tabs = document.querySelector(".menu-tabs-bar"), tq = 0;
     if (hdr && tabs) {
@@ -258,6 +260,35 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
     document.addEventListener("visibilitychange", function () { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop); });
     raf = requestAnimationFrame(loop);
+  }
+
+  /* ---------- Browser tab: call people back when they switch tabs ---------- */
+  function tabCallback() {
+    var title = document.title, timer = 0, on = false, links, saved, badge;
+    var MSG = { en: "🦐 Don't go! Your oysters are waiting", es: "🦐 ¡No te vayas! Tus ostiones te esperan" };
+    function makeBadge(src, done) {
+      var img = new Image(); img.onload = function () {
+        try {
+          var c = document.createElement("canvas"); c.width = c.height = 64; var x = c.getContext("2d");
+          x.drawImage(img, 0, 0, 64, 64);
+          x.beginPath(); x.arc(50, 14, 12, 0, 6.283); x.fillStyle = "#E2AA45"; x.fill(); x.lineWidth = 3; x.strokeStyle = "#07121F"; x.stroke();
+          done(c.toDataURL("image/png"));
+        } catch (e) { done(null); }
+      }; img.src = src;
+    }
+    function set(href) { links.forEach(function (l) { l.href = href; }); }
+    document.addEventListener("visibilitychange", function () {
+      links = links || Array.prototype.slice.call(document.querySelectorAll('link[rel="icon"]'));
+      if (document.hidden) {
+        title = document.title; saved = links.map(function (l) { return l.href; });
+        document.title = MSG[lang] || MSG.en;
+        var go = function () { timer = setInterval(function () { on = !on; set(on && badge ? badge : saved[saved.length - 1]); }, 1000); };
+        if (badge === undefined) makeBadge(saved[saved.length - 1], function (b) { badge = b; go(); }); else go();
+      } else {
+        clearInterval(timer); timer = 0; on = false; document.title = title;
+        if (saved) links.forEach(function (l, i) { l.href = saved[i]; });
+      }
+    });
   }
 
   /* ---------- First visit: ask which language ---------- */
@@ -458,6 +489,7 @@
 
   applyLang();
   holiday();
+  tabCallback();
   langPicker();
   watchReveal();
   /* ---------- Gallery: click a photo to see it whole ---------- */
