@@ -554,3 +554,7 @@ button.feat:hover .ph img{transform:scale(1.04)}
 .has-mural::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../img/mural-pescado.webp) left center/cover no-repeat;opacity:.55}
 .has-mural::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,18,31,.55) 0%,rgba(7,18,31,.78) 45%,rgba(7,18,31,.97) 70%),linear-gradient(180deg,#07121F 0%,rgba(7,18,31,0) 14%,rgba(7,18,31,0) 86%,#07121F 100%)}
 @media (max-width:860px){.has-mural::before{background-position:30% top;background-size:auto 70%;}.has-mural::after{background:linear-gradient(180deg,#07121F 0%,rgba(7,18,31,.6) 12%,rgba(7,18,31,.82) 45%,#07121F 75%)}}
+/* mural detail as a watermark in the Happy Hour card */
+.menu-section.highlight{position:relative;overflow:hidden;isolation:isolate}
+.menu-section.highlight::before{content:"";position:absolute;top:-6%;right:-8%;width:62%;aspect-ratio:705/540;z-index:-1;background:url(../img/mural-marca-agua.webp) right top/contain no-repeat;opacity:.14;pointer-events:none}
+@media (max-width:600px){.menu-section.highlight::before{width:88%;top:-3%;right:-14%;opacity:.12}}
