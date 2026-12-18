@@ -545,3 +545,6 @@ button.feat:hover .ph img{transform:scale(1.04)}
 /* vertical photos (drinks) open in their natural shape */
 .item-drawer img.tall{aspect-ratio:2/3;width:100%;max-width:400px;object-fit:cover;object-position:50% 66%}
 .bar-banner .ph{aspect-ratio:3/2}
+.bar-banner.tall{max-width:420px}
+.bar-banner.tall .ph{aspect-ratio:4/5}
+.bar-banner.tall .ph img{object-position:50% 62%}

@@ -385,7 +385,7 @@
     var note = lang === "en" ? sec.noteEn : sec.noteEs;
     if (note) h += '<p class="note">' + esc(note) + "</p>";
     h += "</div>";
-    if (sec.banner) h += '<figure class="insignia bar-banner"><button type="button" class="insignia-zoom banner-zoom" data-src="' + esc(sec.banner.src) + '" data-cap="' + esc(sec.banner[lang]) + '" aria-label="' + esc(sec.banner[lang]) + '">' + ph(sec.banner[lang], sec.banner.src) +
+    if (sec.banner) h += '<figure class="insignia bar-banner' + (sec.banner.tall ? " tall" : "") + '"><button type="button" class="insignia-zoom banner-zoom" data-src="' + esc(sec.banner.src) + '" data-cap="' + esc(sec.banner[lang]) + '" aria-label="' + esc(sec.banner[lang]) + '">' + ph(sec.banner[lang], sec.banner.src) +
       '<span class="zoom-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption><span class="feat-name">' + esc(sec.banner[lang]) + "</span></figcaption></figure>";
     var feats = (sec.items || []).filter(function (it) { return INSIGNIA[it.name]; });
     if (feats.length) h += feats.map(function (it) {

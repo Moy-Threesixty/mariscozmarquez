@@ -356,20 +356,20 @@ window.MM_MENU = {
           banner: { src: "assets/img/menu/drinks/bar-grupo.webp", en: "Fresh from our bar", es: "Recién salidos de la barra" },
           noteEn: "Monday – Friday · 12 – 6 PM", noteEs: "Lunes a viernes · 12 – 6 PM",
           items: [
-            { name: "House Ritas", price: "4.99" },
-            { name: "Paloma", price: "7.99" }
+            { name: "House Ritas", photos: ["assets/img/menu/drinks/house-margarita-rocks.webp", "assets/img/menu/drinks/house-margarita-frozen.webp"], price: "4.99" },
+            { name: "Paloma", photo: "assets/img/menu/drinks/paloma.webp", price: "7.99" }
           ]
         },
         {
           id: "ritas", en: "Ritas", es: "Margaritas",
           items: [
-            { name: "House Margarita", price: "12.99",
+            { name: "House Margarita", photos: ["assets/img/menu/drinks/house-margarita-rocks.webp", "assets/img/menu/drinks/house-margarita-frozen.webp"], price: "12.99",
               en: "Flavors +$1.00: mango, strawberry, peach, passion fruit",
               es: "Sabores +$1.00: mango, fresa, durazno, maracuyá" },
             { name: "Top Shelf Margarita", photo: "assets/img/menu/drinks/top-shelf-margarita.webp", price: "16.99" },
             { name: "Margarita Flight", photo: "assets/img/menu/drinks/margarita-flight.webp", price: "19.99" },
             { name: "Skinny Margarita", price: "14.99" },
-            { name: "Mangonada Rita", price: "14.99" },
+            { name: "Mangonada Rita", photo: "assets/img/menu/drinks/mangonada-rita.webp", price: "14.99" },
             { name: "Sangria Swirl", price: "14.99" },
             { name: "Ocean Blue Rita", photo: "assets/img/menu/drinks/ocean-blue-rita.webp", price: "13.99" },
             { name: "Beer Rita", photo: "assets/img/menu/drinks/beer-rita.webp", price: "13.99" }
@@ -379,7 +379,7 @@ window.MM_MENU = {
           id: "cocktails", en: "Cocktails", es: "Cocteles",
           items: [
             { name: "Ranch Water", price: "9.99" },
-            { name: "Paloma", price: "12.99" },
+            { name: "Paloma", photo: "assets/img/menu/drinks/paloma.webp", price: "12.99" },
             { name: "Vampiro", photo: "assets/img/menu/drinks/vampiro.webp", price: "12.99" },
             { name: "Mojito", price: "10.99" },
             { name: "Spiked Pineapple", photo: "assets/img/menu/drinks/spiked-pineapple.webp", price: "10.99" },
@@ -399,6 +399,7 @@ window.MM_MENU = {
         },
         {
           id: "cerveza", en: "Beer", es: "Cerveza",
+          banner: { src: "assets/img/menu/drinks/cerveza-sal.webp", en: "Ice cold, with a salted rim", es: "Bien fría y con borde de sal", tall: true },
           noteEn: "All beer 5.25", noteEs: "Todas las cervezas 5.25",
           list: ["Modelo Especial", "Corona", "Dos XX", "Pacifico", "Victoria", "Michelob Ultra",
                  "Bud Light", "Miller Lite", "Coors Light", "Budweiser", "Import Bucket", "Domestic Bucket"]
