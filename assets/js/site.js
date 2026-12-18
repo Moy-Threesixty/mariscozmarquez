@@ -385,6 +385,8 @@
     var note = lang === "en" ? sec.noteEn : sec.noteEs;
     if (note) h += '<p class="note">' + esc(note) + "</p>";
     h += "</div>";
+    if (sec.banner) h += '<figure class="insignia bar-banner"><button type="button" class="insignia-zoom banner-zoom" data-src="' + esc(sec.banner.src) + '" data-cap="' + esc(sec.banner[lang]) + '" aria-label="' + esc(sec.banner[lang]) + '">' + ph(sec.banner[lang], sec.banner.src) +
+      '<span class="zoom-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption><span class="feat-name">' + esc(sec.banner[lang]) + "</span></figcaption></figure>";
     var feats = (sec.items || []).filter(function (it) { return INSIGNIA[it.name]; });
     if (feats.length) h += feats.map(function (it) {
       return '<figure class="insignia"><button type="button" class="insignia-zoom" data-sec="' + sec.id + '" data-idx="' + sec.items.indexOf(it) + '" aria-label="' + esc(T[lang].seePhoto + ": " + it.name) + '">' + ph(it.name, INSIGNIA[it.name]) +
@@ -431,6 +433,7 @@
   // tap a signature photo: open it big and complete
   document.addEventListener("click", function (e) {
     var z = e.target.closest && e.target.closest(".insignia-zoom"); if (!z) return;
+    if (z.classList.contains("banner-zoom")) { LB.open([{ src: z.getAttribute("data-src"), title: z.getAttribute("data-cap"), alt: z.getAttribute("data-cap") }], 0, z); return; }
     var sec = null; (window.MM_MENU.tabs || []).forEach(function (t) { t.sections.forEach(function (x) { if (x.id === z.getAttribute("data-sec")) sec = x; }); });
     if (!sec) return;
     var it = sec.items[+z.getAttribute("data-idx")];
@@ -441,7 +444,10 @@
     var dr = document.getElementById(b.getAttribute("aria-controls")); if (!dr) return;
     var open = b.getAttribute("aria-expanded") !== "true";
     if (open) {
-      dr.querySelectorAll("img[data-src]").forEach(function (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); });
+      dr.querySelectorAll("img[data-src]").forEach(function (im) {
+        im.addEventListener("load", function () { if (im.naturalHeight > im.naturalWidth) im.classList.add("tall"); });
+        im.src = im.getAttribute("data-src"); im.removeAttribute("data-src");
+      });
       dr.hidden = false; requestAnimationFrame(function () { dr.classList.add("open"); });
     } else {
       dr.classList.remove("open"); setTimeout(function () { if (!dr.classList.contains("open")) dr.hidden = true; }, 350);

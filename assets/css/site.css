@@ -541,3 +541,7 @@ button.feat:hover .ph img{transform:scale(1.04)}
 .is-holiday .site-header.scrolled .header-row,.is-holiday .site-header.solid .header-row{padding-top:16px}
 @media (max-width:600px){.is-holiday .site-header .header-row{padding-top:18px}.is-holiday .site-header.scrolled .header-row{padding-top:12px}}
 @media (max-width:860px){.is-holiday .hero-inner{padding-top:48px}}
+
+/* vertical photos (drinks) open in their natural shape */
+.item-drawer img.tall{aspect-ratio:2/3;width:100%;max-width:400px;object-fit:cover;object-position:50% 66%}
+.bar-banner .ph{aspect-ratio:3/2}

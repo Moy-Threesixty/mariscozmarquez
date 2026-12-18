@@ -353,6 +353,7 @@ window.MM_MENU = {
       sections: [
         {
           id: "happy-hour", en: "Happy Hour", es: "Happy Hour", highlight: true,
+          banner: { src: "assets/img/menu/drinks/bar-grupo.webp", en: "Fresh from our bar", es: "Recién salidos de la barra" },
           noteEn: "Monday – Friday · 12 – 6 PM", noteEs: "Lunes a viernes · 12 – 6 PM",
           items: [
             { name: "House Ritas", price: "4.99" },
@@ -365,13 +366,13 @@ window.MM_MENU = {
             { name: "House Margarita", price: "12.99",
               en: "Flavors +$1.00: mango, strawberry, peach, passion fruit",
               es: "Sabores +$1.00: mango, fresa, durazno, maracuyá" },
-            { name: "Top Shelf Margarita", price: "16.99" },
-            { name: "Margarita Flight", price: "19.99" },
+            { name: "Top Shelf Margarita", photo: "assets/img/menu/drinks/top-shelf-margarita.webp", price: "16.99" },
+            { name: "Margarita Flight", photo: "assets/img/menu/drinks/margarita-flight.webp", price: "19.99" },
             { name: "Skinny Margarita", price: "14.99" },
             { name: "Mangonada Rita", price: "14.99" },
             { name: "Sangria Swirl", price: "14.99" },
-            { name: "Ocean Blue Rita", price: "13.99" },
-            { name: "Beer Rita", price: "13.99" }
+            { name: "Ocean Blue Rita", photo: "assets/img/menu/drinks/ocean-blue-rita.webp", price: "13.99" },
+            { name: "Beer Rita", photo: "assets/img/menu/drinks/beer-rita.webp", price: "13.99" }
           ]
         },
         {
@@ -379,21 +380,21 @@ window.MM_MENU = {
           items: [
             { name: "Ranch Water", price: "9.99" },
             { name: "Paloma", price: "12.99" },
-            { name: "Vampiro", price: "12.99" },
+            { name: "Vampiro", photo: "assets/img/menu/drinks/vampiro.webp", price: "12.99" },
             { name: "Mojito", price: "10.99" },
-            { name: "Spiked Pineapple", price: "10.99" },
-            { name: "Piña Colada", price: "9.99" },
+            { name: "Spiked Pineapple", photo: "assets/img/menu/drinks/spiked-pineapple.webp", price: "10.99" },
+            { name: "Piña Colada", photo: "assets/img/menu/drinks/pina-colada.webp", price: "9.99" },
             { name: "Strawberry Daiquiri", price: "9.99" },
-            { name: "Cazuela", price: "15.99" },
+            { name: "Cazuela", photo: "assets/img/menu/drinks/cazuela.webp", price: "15.99" },
             { name: "Oyster Shooter", price: "12.99" }
           ]
         },
         {
           id: "micheladas", en: "Micheladas", es: "Micheladas",
           items: [
-            { name: "Michelada", price: "6.99" },
+            { name: "Michelada", photo: "assets/img/menu/drinks/michelada.webp", price: "6.99" },
             { name: "Marrrlada", price: "14.99" },
-            { name: "Michelada Botanera", price: "21.99" }
+            { name: "Michelada Botanera", photo: "assets/img/menu/drinks/michelada-botanera.webp", price: "21.99" }
           ]
         },
         {
