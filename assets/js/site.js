@@ -240,7 +240,7 @@
     function draw(t) {
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < P.length; i++) {
-        var p = P[i], a = still ? 0.75 : 0.25 + 0.75 * Math.pow((Math.sin(t / 1000 * p.sp + p.ph) + 1) / 2, 2);
+        var p = P[i], a = 0.25 + 0.75 * Math.pow((Math.sin(t / 1000 * p.sp + p.ph) + 1) / 2, 2);
         if (!still) { p.y += p.vy; p.x += p.vx; if (p.y < -10) { P[i] = make(false); P[i].y = H * 0.85; continue; } }
         var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
         g.addColorStop(0, "rgba(255,226,150," + (0.9 * a) + ")"); g.addColorStop(0.35, "rgba(226,170,69," + (0.35 * a) + ")"); g.addColorStop(1, "rgba(226,170,69,0)");
@@ -254,7 +254,7 @@
     var visible = true, raf = 0;
     function loop(t) { draw(t); raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; }
     size(); window.addEventListener("resize", size);
-    if (still) { draw(0); return; }
+    // with "reduce motion" on, the sparkles still twinkle in place but do not drift
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
     document.addEventListener("visibilitychange", function () { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(loop); });
     raf = requestAnimationFrame(loop);
