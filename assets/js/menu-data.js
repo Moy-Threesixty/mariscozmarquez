@@ -63,7 +63,7 @@ window.MM_MENU = {
             { name: "Ceviche en Piña", photo: "assets/img/menu/ceviche-en-pina.webp", price: "32.99", featured: true,
               en: "Served in a fresh pineapple, topped with three jumbo shrimp",
               es: "Servido en una piña fresca, con tres camarones jumbo encima" },
-            { name: "De la Sierra", price: "17.99",
+            { name: "De la Sierra", photos: ["assets/img/menu/ceviche-de-la-sierra.webp", "assets/img/menu/ceviche-de-la-sierra-2.webp"], price: "17.99",
               en: "Sinaloa-style ceviche with carrot, cucumber, tomato, onion & cilantro",
               es: "Ceviche estilo Sinaloa con zanahoria, pepino, tomate, cebolla y cilantro" },
             { name: "Sinaloa", photo: "assets/img/menu/ceviche-sinaloa.webp", price: "17.99",
@@ -215,6 +215,7 @@ window.MM_MENU = {
       sections: [
         {
           id: "mexican-appetizers", en: "Mexican Appetizers", es: "Antojitos Mexicanos",
+          banner: { src: "assets/img/menu/grupo-antojitos.webp", en: "A table full of Mexican antojitos", es: "Una mesa llena de antojitos mexicanos" },
           items: [
             { name: "Chicharrón Ribeye", photo: "assets/img/menu/chicharron-ribeye.webp", price: "27.99" },
             { name: "Chicharrón con Queso", photo: "assets/img/menu/chicharron-con-queso.webp", price: "12.99" },
@@ -230,7 +231,7 @@ window.MM_MENU = {
           noteEn: "Served with rice & refried beans · Protein: chicken fajita, shredded chicken, ground beef, or beef fajita",
           noteEs: "Con arroz y frijoles refritos · Proteína: fajita de pollo, pollo deshebrado, carne molida o fajita de res",
           items: [
-            { name: "Cheese Tex-Mex Enchiladas (3)", price: "11.99" },
+            { name: "Cheese Tex-Mex Enchiladas (3)", photo: "assets/img/menu/cheese-tex-mex-enchiladas.webp", price: "11.99" },
             { name: "Beef Tex-Mex Enchiladas (3)", photo: "assets/img/menu/beef-tex-mex-enchiladas.webp", price: "14.99" },
             { name: "Enchiladas Verdes", photo: "assets/img/menu/enchiladas-verdes.webp", price: "11.99", en: "Add protein +3", es: "Agrega proteína +3" },
             { name: "Entomatadas", price: "11.99",
@@ -242,6 +243,7 @@ window.MM_MENU = {
         },
         {
           id: "taco-plates", en: "Taco Plates", es: "Platos de Tacos",
+          banner: { src: "assets/img/menu/grupo-tacos.webp", en: "Tacos for the whole table", es: "Tacos para toda la mesa" },
           noteEn: "Served with rice, refried beans, guacamole & pico de gallo",
           noteEs: "Con arroz, frijoles refritos, guacamole y pico de gallo",
           items: [
@@ -254,13 +256,14 @@ window.MM_MENU = {
             { name: "Christian Tacos", photo: "assets/img/menu/christian-tacos.webp", price: "16.99",
               en: "Three tacos with your choice of meat, served on a spread of refried beans and topped with grilled onions",
               es: "Tres tacos con la carne de tu elección, sobre frijoles refritos y con cebolla asada" },
-            { name: "Quesadilla Plate", price: "17.99",
+            { name: "Quesadilla Plate", photos: ["assets/img/menu/quesadilla-plate.webp", "assets/img/menu/quesadilla-plate-2.webp"], price: "17.99",
               en: "Choice of chicken or beef fajita", es: "Fajita de pollo o de res" },
             { name: "Chimichanga", photo: "assets/img/menu/chimichanga.webp", price: "16.99" }
           ]
         },
         {
           id: "combinaciones", en: "Combination Plates", es: "Combinaciones",
+          banner: { src: "assets/img/menu/grupo-combinaciones.webp", en: "The family combos", es: "Las combinaciones de la casa" },
           noteEn: "No substitutions", noteEs: "Sin sustituciones",
           items: [
             { name: "El Gringo", photo: "assets/img/menu/el-gringo.webp", price: "13.99",
@@ -276,6 +279,7 @@ window.MM_MENU = {
         },
         {
           id: "fajitas", en: "Fajitas", es: "Fajitas",
+          banner: { src: "assets/img/menu/grupo-fajitas.webp", en: "Served sizzling", es: "Servidas chisporroteando" },
           noteEn: "Served with rice, charro beans, guacamole, pico de gallo & tortillas",
           noteEs: "Con arroz, frijoles charros, guacamole, pico de gallo y tortillas",
           cols: { en: ["For 1", "For 2", "For 4"], es: ["Para 1", "Para 2", "Para 4"] },
