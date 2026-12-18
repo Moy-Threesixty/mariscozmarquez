@@ -200,6 +200,14 @@
     if (!on || /[?&]holiday=0/.test(location.search)) return;
     document.body.classList.add("is-holiday");
     var bar = document.querySelector(".holiday-bar"); if (bar) bar.hidden = false;
+    // the header is taller in December: keep the sticky menu tabs right below it
+    var hdr = document.querySelector(".site-header"), tabs = document.querySelector(".menu-tabs-bar"), tq = 0;
+    if (hdr && tabs) {
+      var fit = function () { tq = 0; tabs.style.top = Math.round(hdr.getBoundingClientRect().height) - 1 + "px"; };
+      var q = function () { if (!tq) tq = requestAnimationFrame(fit); };
+      window.addEventListener("scroll", q, { passive: true }); window.addEventListener("resize", q);
+      hdr.addEventListener("transitionend", q); fit();
+    }
     // Santa hat on the header logo
     var logo = document.querySelector(".site-header .brand img");
     if (logo && !document.querySelector(".santa-hat")) {
