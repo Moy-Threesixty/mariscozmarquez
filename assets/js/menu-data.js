@@ -152,7 +152,7 @@ window.MM_MENU = {
           items: [
             { name: "Seafood Platter", photo: "assets/img/menu/seafood-platter.webp", price: "23.99", en: "Fish, shrimp, and oysters", es: "Pescado, camarón y ostiones" },
             { group: { en: "Shrimp · eight per plate", es: "Camarones · ocho por plato" } },
-            { name: "Pineapple Shrimp", price: "28.99",
+            { name: "Pineapple Shrimp", photo: "assets/img/menu/pineapple-shrimp.webp", price: "28.99",
               en: "Sautéed shrimp & pico in a pineapple, topped with melted white cheese",
               es: "Camarón salteado con pico, servido en piña con queso blanco gratinado" },
             { name: "Shrimp Brochette", photo: "assets/img/menu/shrimp-brochette.webp", price: "23.99",
